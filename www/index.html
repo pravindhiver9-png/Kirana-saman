@@ -7,21 +7,24 @@
 
 <style>
 :root{
-  --primary:#607D8B;
-  --dark-primary:#455F6D;
-  --bg:#EAF1F4;
-  --card:#F8FAFB;
-  --soft-blue:#DCE7EC;
-  --text:#202C35;
-  --sec-text:#647783;
-  --divider:#C7D6DE;
-  --delete:#E76B64;
+  --primary:#5A3E1E;
+  --dark-primary:#4A2F17;
+  --bg:#F8F4E7;
+  --card:#FFF8E1;
+  --soft-beige:#EED7B5;
+  --unit-bg:#DCC9A3;
+  --wave-light:#E7D3B1;
+  --leaf:#6B8E23;
+  --text:#2D2D2D;
+  --sec-text:#6B6B6B;
+  --divider:#D8C4A5;
+  --delete:#C94A38;
   --app-bg:url("app_bg.png");
   --header-pattern:url("pattern.png");
-  --float-line-shadow:0 3px 0 rgba(32, 44, 53, 0.24), 0 1px 0 rgba(32, 44, 53, 0.14);
-  --neu-card:7px 7px 14px rgba(155, 178, 191, 0.42), -7px -7px 14px rgba(255, 255, 255, 0.90);
-  --neu-sm:4px 4px 10px rgba(155, 178, 191, 0.38), -4px -4px 10px rgba(255, 255, 255, 0.88);
-  --neu-inset:inset 3px 3px 6px rgba(155, 178, 191, 0.42), inset -3px -3px 6px rgba(255, 255, 255, 0.85);
+  --float-line-shadow:0 3px 0 rgba(74, 47, 23, 0.22), 0 1px 0 rgba(74, 47, 23, 0.12);
+  --neu-card:6px 6px 14px rgba(166, 146, 118, 0.32), -6px -6px 14px rgba(255, 252, 242, 0.88);
+  --neu-sm:3px 3px 8px rgba(166, 146, 118, 0.28), -3px -3px 8px rgba(255, 252, 242, 0.85);
+  --neu-inset:inset 3px 3px 6px rgba(166, 146, 118, 0.34), inset -3px -3px 6px rgba(255, 252, 242, 0.82);
 }
 *{box-sizing:border-box}
 body{
@@ -37,12 +40,12 @@ body{
   min-height:100vh;
 }
 .wrap{
-  max-width:520px;
+  max-width:540px;
   margin:0 auto;
-  padding:12px 14px 28px;
+  padding:18px 12px 28px;
 }
 
-/* Top Heading Box: Solid Card Base + pattern.png (75% opacity) + Fine Non-Blur Dark Line Shadow */
+/* Top Heading Box */
 .top-card{
   position:relative;
   overflow:hidden;
@@ -53,7 +56,7 @@ body{
   padding:12px 14px;
   border-radius:20px;
   background-color:var(--card);
-  border:1px solid rgba(255, 255, 255, 0.92);
+  border:1px solid rgba(255, 248, 225, 0.95);
   box-shadow:var(--float-line-shadow);
 }
 .top-card::before{
@@ -64,7 +67,7 @@ body{
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
-  opacity:0.75;
+  opacity:0.45;
   pointer-events:none;
   z-index:0;
 }
@@ -83,9 +86,9 @@ body{
   height:66px;
   flex-shrink:0;
   border-radius:50%;
-  background:var(--card);
-  border:1.5px solid var(--soft-blue);
-  box-shadow:0 2px 0 rgba(32, 44, 53, 0.18);
+  background:var(--soft-beige);
+  border:1.5px solid var(--unit-bg);
+  box-shadow:0 2px 0 rgba(74, 47, 23, 0.16);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -99,7 +102,7 @@ body{
   display:block;
 }
 .shop-name{
-  font-size:20.5px;
+  font-size:21px;
   font-weight:700;
   color:var(--text);
   line-height:1.2;
@@ -145,7 +148,7 @@ body{
   display:flex;
   align-items:center;
   justify-content:center;
-  box-shadow:0 1px 0 rgba(32, 44, 53, 0.25);
+  box-shadow:0 1px 0 rgba(74, 47, 23, 0.25);
 }
 
 /* Date & Kul Suchi Bar */
@@ -157,7 +160,7 @@ body{
   margin:12px 0 10px;
   border-radius:999px;
   background-color:var(--card);
-  border:1px solid rgba(255, 255, 255, 0.92);
+  border:1px solid rgba(255, 248, 225, 0.95);
   box-shadow:var(--float-line-shadow);
   display:flex;
   align-items:center;
@@ -173,7 +176,7 @@ body{
   align-items:center;
   gap:8px;
   padding-left:14px;
-  color:var(--dark-primary);
+  color:var(--primary);
   font-size:16px;
   font-weight:700;
   white-space:nowrap;
@@ -181,21 +184,21 @@ body{
 .date-left svg{
   width:20px;
   height:20px;
-  fill:var(--dark-primary);
+  fill:var(--primary);
   flex-shrink:0;
 }
 .count-pill{
   height:100%;
   padding:0 16px 0 18px;
   border-radius:999px;
-  background:var(--dark-primary);
+  background:var(--primary);
   color:var(--card);
   font-size:15.5px;
   font-weight:700;
   display:flex;
   align-items:center;
   gap:8px;
-  box-shadow:0 1px 0 rgba(32, 44, 53, 0.25);
+  box-shadow:0 1px 0 rgba(74, 47, 23, 0.25);
   white-space:nowrap;
 }
 .count-pill svg{
@@ -218,7 +221,7 @@ body{
   padding:11px 14px;
   font-size:15.5px;
   font-weight:700;
-  border:1px solid rgba(255, 255, 255, 0.72);
+  border:1px solid var(--wave-light);
   box-shadow:var(--float-line-shadow);
   margin-bottom:10px;
 }
@@ -237,7 +240,7 @@ body{
   font-size:16.5px;
   background:var(--card);
   color:var(--text);
-  border:1px solid rgba(255,255,255,0.85);
+  border:1px solid var(--divider);
   border-radius:16px;
   box-shadow:var(--neu-inset);
   outline:none;
@@ -253,17 +256,17 @@ body{
   width:100%;
   margin:8px 0 12px;
   padding:11px 14px;
-  border:1px solid rgba(255,255,255,0.88);
+  border:1px solid var(--divider);
   border-radius:16px;
   background:var(--card);
-  color:var(--dark-primary);
+  color:var(--primary);
   font-size:16.5px;
   font-weight:700;
   box-shadow:var(--neu-card);
   cursor:pointer;
 }
 
-/* Neomorphic Item Rows */
+/* Item Rows */
 .row{
   display:flex;
   align-items:center;
@@ -273,12 +276,12 @@ body{
   margin-bottom:10px;
   border-radius:16px;
   background:var(--card);
-  border:1px solid rgba(255,255,255,0.88);
+  border:1px solid rgba(255, 248, 225, 0.92);
   box-shadow:var(--neu-card);
 }
 .row.on{
-  background:var(--soft-blue);
-  border-color:rgba(255,255,255,0.92);
+  background:var(--soft-beige);
+  border-color:var(--unit-bg);
   box-shadow:var(--neu-inset);
 }
 .row label{
@@ -294,17 +297,17 @@ body{
 .row input[type=checkbox]{
   width:22px;
   height:22px;
-  accent-color:var(--dark-primary);
+  accent-color:var(--primary);
   flex-shrink:0;
 }
 .row .qty-input{
   display:none;
   width:76px;
   font-size:18px;
-  font-weight:700;
+  font-weight:900;
   padding:6px 8px;
   text-align:center;
-  border:1.5px solid var(--dark-primary);
+  border:1.5px solid var(--primary);
   border-radius:12px;
   background:var(--card);
   color:var(--text);
@@ -317,11 +320,11 @@ body{
 .unit{
   min-width:62px;
   text-align:center;
-  color:var(--dark-primary);
-  font-weight:700;
+  color:var(--text);
+  font-weight:900;
   font-size:16px;
-  background:var(--bg);
-  border:1px solid rgba(255,255,255,0.85);
+  background:var(--unit-bg);
+  border:1px solid var(--divider);
   box-shadow:var(--neu-sm);
   padding:4px 8px;
   border-radius:12px;
@@ -333,9 +336,9 @@ body{
   width:100%;
   margin:14px 0;
   padding:14px;
-  border:1px solid rgba(255,255,255,0.65);
+  border:1px solid var(--wave-light);
   border-radius:16px;
-  background:var(--dark-primary);
+  background:var(--primary);
   color:var(--card);
   font-size:17.5px;
   font-weight:700;
@@ -346,7 +349,7 @@ body{
   margin:10px 0;
   padding:12px 14px;
   background:var(--card);
-  border:1px solid rgba(255,255,255,0.88);
+  border:1px solid rgba(255, 248, 225, 0.92);
   border-radius:16px;
   display:flex;
   align-items:center;
@@ -359,7 +362,7 @@ body{
   flex-direction:column;
   gap:3px;
 }
-.card .info b{font-size:17.5px}
+.card .info b{font-size:17.5px;color:var(--text)}
 .card .info small{color:var(--sec-text);font-size:14.5px;font-weight:600}
 .del{
   border:1px solid var(--delete);
@@ -376,18 +379,18 @@ body{
   align-items:center;
   justify-content:space-between;
   background:var(--card);
-  border:1px solid rgba(255,255,255,0.88);
+  border:1px solid var(--divider);
   border-radius:16px;
   padding:11px 14px;
   margin-bottom:10px;
   font-weight:700;
-  color:var(--dark-primary);
+  color:var(--primary);
   box-shadow:var(--neu-card);
 }
 .back-btn{
   background:none;
   border:0;
-  color:var(--dark-primary);
+  color:var(--primary);
   font-size:16.5px;
   font-weight:700;
   padding:0;
@@ -395,7 +398,7 @@ body{
 .bar{
   position:sticky;
   bottom:0;
-  background:rgba(234,241,244,0.82);
+  background:rgba(248,244,231,0.88);
   backdrop-filter:blur(6px);
   padding:6px 0 2px;
   border-radius:16px;
@@ -424,7 +427,7 @@ img.preview-img{
 <script>
 const SHOP="Pravin Dhiver";
 const PLACE="Kilepar";
-const EXTRA_ROWS=4;
+const EXTRA_ROWS=2;
 
 const ITEMS=`आलू|KG
 प्याज|KG
@@ -573,7 +576,6 @@ function locationPinSVG(){
   `;
 }
 
-// Bigger Round Logo using icon.svg
 function shopLogoSVG(){
   return `
     <div class="shop-logo-wrap">
@@ -598,7 +600,7 @@ function headerHTML(count){
       </div>
       <div class="cart-box">
         <span class="cart-badge" id="tickBadge">${count}</span>
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="#455F6D">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#4A2F17">
           <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.17 14.75l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25z"/>
         </svg>
       </div>
@@ -629,8 +631,6 @@ function headerHTML(count){
   `;
 }
 
-// Custom phonetic search normalization
-// F=फ, Ph=फ, Sh=श/ष, A=अ/आ, Ay=ए, U=उ/ऊ
 function normalizeCustomSearch(raw){
   let s=String(raw||"").toLowerCase().trim();
 
@@ -727,6 +727,31 @@ async function del(id){
   home();
 }
 
+async function shareBase64Image(b64, id){
+  try{
+    if(P() && P().Share && FS()){
+      const f=await FS().writeFile({
+        path:`share_${id}.jpg`,
+        data:b64,
+        directory:"CACHE"
+      });
+      await P().Share.share({
+        title:"Saman List",
+        files:[f.uri]
+      });
+    }else{
+      const link=document.createElement("a");
+      link.href="data:image/jpeg;base64,"+b64;
+      link.download=`saman_list_${id}.jpg`;
+      link.click();
+    }
+  }catch(e){
+    if(!/cancel/i.test(String(e&&e.message||e))){
+      alert("Share error: "+e);
+    }
+  }
+}
+
 async function view(id){
   try{
     const r=await FS().readFile({path:`lists/${id}.jpg`,directory:"DATA"});
@@ -734,9 +759,13 @@ async function view(id){
       <div class="wrap">
         <div class="top-bar"><button class="back-btn" id="back">‹ वापस</button><span>सेव सूची</span></div>
         <img class="preview-img" src="data:image/jpeg;base64,${r.data}">
+        <div class="bar">
+          <button class="btn" id="shareSaved">WhatsApp / Share करें</button>
+        </div>
       </div>
     `;
     $("#back").onclick=home;
+    $("#shareSaved").onclick=()=>shareBase64Image(r.data, id);
   }catch(e){
     alert("Image open nahi ho payi: "+e);
     home();
@@ -868,22 +897,20 @@ function drawRoundedRectPath(g, x, y, w, h, r){
   g.closePath();
 }
 
-// Draws card base + cover-scaled pattern.png at 75% opacity
-// + fine non-blur dark line shadow below
-function drawTopPatternCard(g, x, y, w, h, r, patternImg, alpha = 0.75, patternScale = 1){
+function drawTopPatternCard(g, x, y, w, h, r, patternImg, alpha = 0.45, patternScale = 1){
   drawRoundedRectPath(g, x, y + 3, w, h, r);
-  g.fillStyle = "rgba(32, 44, 53, 0.24)";
+  g.fillStyle = "rgba(74, 47, 23, 0.22)";
   g.fill();
 
   drawRoundedRectPath(g, x, y + 1.5, w, h, r);
-  g.fillStyle = "rgba(32, 44, 53, 0.13)";
+  g.fillStyle = "rgba(74, 47, 23, 0.12)";
   g.fill();
 
   g.save();
   drawRoundedRectPath(g, x, y, w, h, r);
   g.clip();
 
-  g.fillStyle = "#F8FAFB";
+  g.fillStyle = "#FFF8E1";
   g.fillRect(x, y, w, h);
 
   if(patternImg && patternImg.width > 0 && patternImg.height > 0){
@@ -909,18 +936,18 @@ function drawTopPatternCard(g, x, y, w, h, r, patternImg, alpha = 0.75, patternS
   g.restore();
 
   drawRoundedRectPath(g, x, y, w, h, r);
-  g.strokeStyle = "rgba(255, 255, 255, 0.92)";
+  g.strokeStyle = "rgba(255, 248, 225, 0.95)";
   g.lineWidth = 2;
   g.stroke();
 }
 
-function drawSolidWithLightPatternBox(g, x, y, w, h, r, solidFill, bgImg, fullDraw, patternAlpha = 0.14, strokeStyle = "rgba(255,255,255,0.92)"){
+function drawSolidWithLightPatternBox(g, x, y, w, h, r, solidFill, bgImg, fullDraw, patternAlpha = 0.10, strokeStyle = "rgba(255,248,225,0.92)"){
   drawRoundedRectPath(g, x, y + 3, w, h, r);
-  g.fillStyle = "rgba(32, 44, 53, 0.24)";
+  g.fillStyle = "rgba(74, 47, 23, 0.22)";
   g.fill();
 
   drawRoundedRectPath(g, x, y + 1.5, w, h, r);
-  g.fillStyle = "rgba(32, 44, 53, 0.13)";
+  g.fillStyle = "rgba(74, 47, 23, 0.12)";
   g.fill();
 
   g.save();
@@ -957,7 +984,7 @@ function drawSolidWithLightPatternBox(g, x, y, w, h, r, solidFill, bgImg, fullDr
 
 function drawNeuRowBox(g, x, y, w, h, r, fillStyle){
   g.save();
-  g.shadowColor = "rgba(255, 255, 255, 0.94)";
+  g.shadowColor = "rgba(255, 252, 242, 0.92)";
   g.shadowBlur = 14;
   g.shadowOffsetX = -6;
   g.shadowOffsetY = -6;
@@ -967,7 +994,7 @@ function drawNeuRowBox(g, x, y, w, h, r, fillStyle){
   g.restore();
 
   g.save();
-  g.shadowColor = "rgba(155, 178, 191, 0.48)";
+  g.shadowColor = "rgba(166, 146, 118, 0.36)";
   g.shadowBlur = 14;
   g.shadowOffsetX = 6;
   g.shadowOffsetY = 6;
@@ -977,12 +1004,12 @@ function drawNeuRowBox(g, x, y, w, h, r, fillStyle){
   g.restore();
 
   drawRoundedRectPath(g, x, y, w, h, r);
-  g.strokeStyle = "rgba(255,255,255,0.92)";
+  g.strokeStyle = "rgba(255, 248, 225, 0.92)";
   g.lineWidth = 2;
   g.stroke();
 }
 
-function drawCanvasLocationPin(g, cx, cy, size = 24, color = "#455F6D"){
+function drawCanvasLocationPin(g, cx, cy, size = 24, color = "#4A2F17"){
   g.save();
   g.fillStyle = color;
   const r = size * 0.34;
@@ -995,51 +1022,23 @@ function drawCanvasLocationPin(g, cx, cy, size = 24, color = "#455F6D"){
 
   g.beginPath();
   g.arc(cx, topY + r, r * 0.42, 0, Math.PI * 2);
-  g.fillStyle = "#F8FAFB";
+  g.fillStyle = "#FFF8E1";
   g.fill();
   g.restore();
 }
 
-function drawCanvasCalendarIcon(g, x, y, size = 28, color = "#455F6D"){
+function drawCanvasCalendarIcon(g, x, y, size = 28, color = "#5A3E1E"){
   g.save();
   g.fillStyle = color;
   const s = size / 24;
   g.translate(x, y);
   g.scale(s, s);
-  g.beginPath();
-  g.moveTo(19, 3);
-  g.lineTo(18, 3);
-  g.lineTo(18, 1);
-  g.lineTo(16, 1);
-  g.lineTo(16, 3);
-  g.lineTo(8, 3);
-  g.lineTo(8, 1);
-  g.lineTo(6, 1);
-  g.lineTo(6, 3);
-  g.lineTo(5, 3);
-  g.arc(5, 5, 2, Math.PI, Math.PI * 1.5);
-  g.lineTo(3, 19);
-  g.arc(5, 19, 2, Math.PI * 0.5, Math.PI);
-  g.lineTo(19, 21);
-  g.arc(19, 19, 2, 0, Math.PI * 0.5);
-  g.lineTo(21, 5);
-  g.arc(19, 5, 2, Math.PI * 1.5, Math.PI * 2);
-  g.closePath();
-  g.fill();
-
-  g.fillStyle = "#F8FAFB";
-  g.fillRect(5, 9, 14, 10);
-
-  g.fillStyle = color;
-  g.fillRect(7, 11, 2.5, 2.5);
-  g.fillRect(10.75, 11, 2.5, 2.5);
-  g.fillRect(14.5, 11, 2.5, 2.5);
-  g.fillRect(7, 15, 2.5, 2.5);
-  g.fillRect(10.75, 15, 2.5, 2.5);
+  const p = new Path2D("M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V9h14v10zm0-12H5V5h14v2zM7 11h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2z");
+  g.fill(p);
   g.restore();
 }
 
-function drawCanvasThreeLinesIcon(g, x, y, size = 26, color = "#FFFFFF"){
+function drawCanvasThreeLinesIcon(g, x, y, size = 26, color = "#FFF8E1"){
   g.save();
   g.fillStyle = color;
   const s = size / 24;
@@ -1054,7 +1053,7 @@ function drawCanvasThreeLinesIcon(g, x, y, size = 26, color = "#FFFFFF"){
   g.restore();
 }
 
-function drawCanvasCartIcon(g, cx, cy, size = 40, color = "#455F6D"){
+function drawCanvasCartIcon(g, cx, cy, size = 40, color = "#4A2F17"){
   g.save();
   g.fillStyle = color;
   const s = size / 24;
@@ -1092,17 +1091,32 @@ function drawCanvasCartIcon(g, cx, cy, size = 40, color = "#455F6D"){
   g.restore();
 }
 
+function getAutoVirtualWidth(itemCount){
+  if(itemCount <= 8)return 1080;
+  if(itemCount <= 18)return 1260;
+  if(itemCount <= 30)return 1440;
+  return 1560;
+}
+
 async function draw4K(rows, dateStr){
-  const W = 1080;
+  const W = getAutoVirtualWidth(rows.length);
   const targetWidth = 3840;
   const S = targetWidth / W;
 
-  const extraRows = typeof EXTRA_ROWS === "number" ? EXTRA_ROWS : 4;
-  const startY = 374;
+  const extraRows = typeof EXTRA_ROWS === "number" ? EXTRA_ROWS : 2;
+  const topY = 56;
+  const topH = 156;
+  const metaY = topY + topH + 16;
+  const metaH = 66;
+  const thY = metaY + metaH + 16;
+  const thH = 78;
+  const startY = thY + thH + 20;
   const rowH = 104;
   const pillHeight = 84;
   const totalSlots = rows.length + extraRows;
-  const H = startY + (totalSlots * rowH) + 36;
+  const contentH = startY + (totalSlots * rowH) + 24;
+  const minFullScreenH = Math.round(W * (16 / 9));
+  const H = Math.max(contentH, minFullScreenH);
 
   const c = document.createElement("canvas");
   c.width = targetWidth;
@@ -1111,13 +1125,13 @@ async function draw4K(rows, dateStr){
   const g = c.getContext("2d");
   g.scale(S, S);
 
-  const L = 36;
-  const R = W - 36;
+  const L = 24;
+  const R = W - 24;
   const boxW = R - L;
   const HF = '"Noto Sans Devanagari","Segoe UI",sans-serif';
 
   // 1. Background
-  g.fillStyle = "#EAF1F4";
+  g.fillStyle = "#F8F4E7";
   g.fillRect(0, 0, W, H);
 
   const [bgImg, iconSvgImg, patternImg] = await Promise.all([
@@ -1144,83 +1158,79 @@ async function draw4K(rows, dateStr){
     g.drawImage(bgImg, dx, dy, dw, dh);
   }
 
-  // 2. Top Heading Box with cover-scaled pattern.png (75% opacity) + Fine Non-Blur Dark Line Shadow
-  const topY = 24;
-  const topH = 156;
-  drawTopPatternCard(g, L, topY, boxW, topH, 28, patternImg, 0.75, 1);
+  // 2. Top Heading Box
+  drawTopPatternCard(g, L, topY, boxW, topH, 28, patternImg, 0.45, 1);
 
-  // Bigger Round Logo (icon.svg)
+  // Round Logo (icon.svg)
   const badgeCx = L + 88;
   const badgeCy = topY + topH / 2;
   const logoRadius = 56;
 
   drawRoundedRectPath(g, badgeCx - logoRadius, badgeCy - logoRadius + 2, logoRadius * 2, logoRadius * 2, logoRadius);
-  g.fillStyle = "rgba(32, 44, 53, 0.16)";
+  g.fillStyle = "rgba(74, 47, 23, 0.16)";
   g.fill();
 
   g.save();
   g.beginPath();
   g.arc(badgeCx, badgeCy, logoRadius, 0, Math.PI * 2);
-  g.fillStyle = "#F8FAFB";
+  g.fillStyle = "#EED7B5";
   g.fill();
   g.clip();
 
   if(iconSvgImg){
     g.drawImage(iconSvgImg, badgeCx - logoRadius, badgeCy - logoRadius, logoRadius * 2, logoRadius * 2);
   }else{
-    g.fillStyle = "#455F6D";
+    g.fillStyle = "#4A2F17";
     g.fillRect(badgeCx - 24, badgeCy - 16, 48, 32);
   }
   g.restore();
 
   g.beginPath();
   g.arc(badgeCx, badgeCy, logoRadius, 0, Math.PI * 2);
-  g.strokeStyle = "#DCE7EC";
+  g.strokeStyle = "#DCC9A3";
   g.lineWidth = 2.5;
   g.stroke();
 
   // Shop Name & Location
-  g.fillStyle = "#202C35";
+  g.fillStyle = "#2D2D2D";
   g.textBaseline = "alphabetic";
   g.textAlign = "left";
-  g.font = `bold 49px ${HF}`;
+  g.font = `bold 51px ${HF}`;
   g.fillText(SHOP, L + 162, topY + 70);
 
-  drawCanvasLocationPin(g, L + 174, topY + 108, 27, "#455F6D");
-  g.fillStyle = "#647783";
-  g.font = `bold 29px ${HF}`;
+  drawCanvasLocationPin(g, L + 174, topY + 108, 27, "#4A2F17");
+  g.fillStyle = "#6B6B6B";
+  g.font = `bold 30px ${HF}`;
   g.fillText(PLACE, L + 195, topY + 117);
 
-  // Divider & Exact Trolley Symbol + Count Badge
-  const divX = R - 134;
-  g.strokeStyle = "#C7D6DE";
+  // Divider & Cart Symbol + Count Badge
+  const divX = R - 138;
+  g.strokeStyle = "#D8C4A5";
   g.lineWidth = 2;
   g.beginPath();
   g.moveTo(divX, topY + 24);
   g.lineTo(divX, topY + topH - 24);
   g.stroke();
 
-  const cartCx = R - 68;
+  const cartCx = R - 70;
   const cartCy = topY + topH / 2 + 4;
-  drawCanvasCartIcon(g, cartCx, cartCy, 42, "#455F6D");
+  drawCanvasCartIcon(g, cartCx, cartCy, 42, "#4A2F17");
 
   g.beginPath();
   g.arc(cartCx + 17, cartCy - 17, 18.5, 0, Math.PI * 2);
-  g.fillStyle = "#455F6D";
+  g.fillStyle = "#4A2F17";
   g.fill();
-  g.fillStyle = "#FFFFFF";
+  g.fillStyle = "#FFF8E1";
   g.font = `bold 20.5px ${HF}`;
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillText(String(rows.length), cartCx + 17, cartCy - 16);
 
   // 3. Date & Total List Bar
-  const metaY = 194;
-  const metaH = 66;
-  drawSolidWithLightPatternBox(g, L, metaY, boxW, metaH, metaH / 2, "#F8FAFB", bgImg, fullDraw, 0.12, "rgba(255, 255, 255, 0.92)");
+  drawSolidWithLightPatternBox(g, L, metaY, boxW, metaH, metaH / 2, "#FFF8E1", bgImg, fullDraw, 0.08, "rgba(255, 248, 225, 0.95)");
 
-  drawCanvasCalendarIcon(g, L + 28, metaY + (metaH - 28) / 2, 28, "#455F6D");
-  g.fillStyle = "#455F6D";
+  drawCanvasCalendarIcon(g, L + 28, metaY + (metaH - 28) / 2, 28, "#5A3E1E");
+  g.fillStyle = "#5A3E1E";
   g.textAlign = "left";
   g.textBaseline = "middle";
   g.font = `bold 31px ${HF}`;
@@ -1229,68 +1239,76 @@ async function draw4K(rows, dateStr){
   const pillW = 304;
   const pillX = R - pillW - 4;
   drawRoundedRectPath(g, pillX, metaY + 4, pillW, metaH - 8, (metaH - 8) / 2);
-  g.fillStyle = "#455F6D";
+  g.fillStyle = "#5A3E1E";
   g.fill();
 
-  g.fillStyle = "#FFFFFF";
+  g.fillStyle = "#FFF8E1";
   g.font = `bold 30.5px ${HF}`;
   g.textAlign = "left";
   g.fillText(`कुल सूची: ${rows.length}`, pillX + 24, metaY + metaH / 2 + 1);
-  drawCanvasThreeLinesIcon(g, pillX + pillW - 44, metaY + (metaH - 24) / 2, 24, "#FFFFFF");
+  drawCanvasThreeLinesIcon(g, pillX + pillW - 44, metaY + (metaH - 24) / 2, 24, "#FFF8E1");
 
   // 4. Table Heading Box
-  const thY = 276;
-  const thH = 78;
-  drawSolidWithLightPatternBox(g, L, thY, boxW, thH, 24, "#607D8B", bgImg, fullDraw, 0.10, "rgba(255, 255, 255, 0.72)");
+  drawSolidWithLightPatternBox(g, L, thY, boxW, thH, 24, "#5A3E1E", bgImg, fullDraw, 0.08, "#E7D3B1");
 
-  g.fillStyle = "#FFFFFF";
+  g.fillStyle = "#FFF8E1";
   g.font = `bold 32.5px ${HF}`;
   g.textBaseline = "middle";
   g.textAlign = "left";
   g.fillText("No.", L + 32, thY + thH / 2 + 1);
   g.fillText("सामान सूची", L + 146, thY + thH / 2 + 1);
 
-  const qtyColX = 765;
-  const unitColX = R - 95;
+  const qtyColX = W - 265;
+  const unitColX = R - 102;
   g.textAlign = "center";
   g.fillText("Quantity", qtyColX, thY + thH / 2 + 1);
   g.fillText("Unit", unitColX, thY + thH / 2 + 1);
 
-  // 5. Bold Kramank, Saman List, Quantity & Unit
+  // 5. Rows
   for(let i = 0; i < rows.length; i++){
     const r = rows[i];
     const y = startY + (i * rowH);
     const cy = y + (pillHeight / 2);
 
-    drawNeuRowBox(g, L, y, boxW, pillHeight, 24, "#F8FAFB");
+    drawNeuRowBox(g, L, y, boxW, pillHeight, 24, "#FFF8E1");
 
-    g.fillStyle = "#455F6D";
-    g.font = `bold 35px ${HF}`;
-    g.textAlign = "left";
+    // Number badge pill
+    drawRoundedRectPath(g, L + 22, cy - 24, 66, 48, 14);
+    g.fillStyle = "#EED7B5";
+    g.fill();
+
+    g.fillStyle = "#2D2D2D";
+    g.font = `bold 32px ${HF}`;
+    g.textAlign = "center";
     g.textBaseline = "middle";
-    g.fillText(String(i + 1).padStart(2, "0"), L + 32, cy + 1);
+    g.fillText(String(i + 1).padStart(2, "0"), L + 55, cy + 1);
 
-    g.fillStyle = "#202C35";
-    g.font = `bold 41px ${HF}`;
-    g.fillText(r.name, L + 146, cy + 1, 515);
+    // Saman list font (+2% -> 42px)
+    g.fillStyle = "#2D2D2D";
+    g.font = `bold 42px ${HF}`;
+    g.textAlign = "left";
+    g.fillText(r.name, L + 146, cy + 1, qtyColX - (L + 230));
 
-    g.fillStyle = "#202C35";
-    g.font = `bold 39px ${HF}`;
+    // Dark bold Quantity
+    g.fillStyle = "#2D2D2D";
+    g.font = `900 40px ${HF}`;
     g.textAlign = "center";
     g.fillText(String(r.qty), qtyColX, cy + 1);
 
-    const uW = 136;
+    // Unit badge
+    const uW = 142;
     const uH = 50;
     const uX = unitColX - (uW / 2);
     drawRoundedRectPath(g, uX, cy - (uH / 2), uW, uH, 16);
-    g.fillStyle = "#EAF1F4";
+    g.fillStyle = "#DCC9A3";
     g.fill();
-    g.strokeStyle = "#C7D6DE";
-    g.lineWidth = 1.5;
+    g.strokeStyle = "#C4AF87";
+    g.lineWidth = 1.8;
     g.stroke();
 
-    g.fillStyle = "#455F6D";
-    g.font = `bold 28px ${HF}`;
+    // Dark bold Unit
+    g.fillStyle = "#2D2D2D";
+    g.font = `900 29px ${HF}`;
     g.fillText(String(r.unit), uX + (uW / 2), cy + 1);
   }
 
@@ -1360,4 +1378,4 @@ async function exportList(){
 home();
 </script>
 </body>
-</html>
+  </html>

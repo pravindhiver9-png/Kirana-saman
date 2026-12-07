@@ -101,8 +101,13 @@ body{
   object-fit:cover;
   display:block;
 }
+.serif{
+  font-family:"Playfair Display","Georgia","Times New Roman",serif;
+}
 .shop-name{
-  font-size:21px;
+  font-family:"Playfair Display","Georgia","Times New Roman",serif;
+  font-style:italic;
+  font-size:23px;
   font-weight:700;
   color:var(--text);
   line-height:1.2;
@@ -133,23 +138,6 @@ body{
   border-left:1px solid var(--divider);
   flex-shrink:0;
 }
-.cart-badge{
-  position:absolute;
-  top:-6px;
-  right:-6px;
-  min-width:21px;
-  height:21px;
-  padding:0 5px;
-  border-radius:99px;
-  background:var(--dark-primary);
-  color:var(--card);
-  font-size:12px;
-  font-weight:700;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 1px 0 rgba(74, 47, 23, 0.25);
-}
 
 /* Date & Kul Suchi Bar */
 .date-bar{
@@ -178,8 +166,19 @@ body{
   padding-left:14px;
   color:var(--primary);
   font-size:16px;
-  font-weight:700;
+  font-weight:500;
   white-space:nowrap;
+}
+.date-val{
+  font-weight:900;
+  font-size:17px;
+  -webkit-text-stroke:0.7px var(--primary);
+}
+#tickTotal{
+  font-weight:900;
+  font-size:17px;
+  -webkit-text-stroke:0.9px var(--card);
+  paint-order:stroke fill;
 }
 .date-left svg{
   width:20px;
@@ -266,23 +265,25 @@ body{
   cursor:pointer;
 }
 
-/* Item Rows */
+/* Item Rows (compact, divider line style) */
 .row{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  padding:10px 12px;
-  margin-bottom:10px;
-  border-radius:16px;
-  background:var(--card);
-  border:1px solid rgba(255, 248, 225, 0.92);
-  box-shadow:var(--neu-card);
+  padding:7px 8px;
+  margin:0;
+  border-radius:0;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid var(--divider);
+  box-shadow:none;
 }
 .row.on{
   background:var(--soft-beige);
-  border-color:var(--unit-bg);
-  box-shadow:var(--neu-inset);
+  border-radius:12px;
+  border-bottom-color:transparent;
+  box-shadow:none;
 }
 .row label{
   flex:1;
@@ -305,7 +306,7 @@ body{
   width:76px;
   font-size:18px;
   font-weight:900;
-  padding:6px 8px;
+  padding:5px 8px;
   text-align:center;
   border:1.5px solid var(--primary);
   border-radius:12px;
@@ -321,12 +322,12 @@ body{
   min-width:62px;
   text-align:center;
   color:var(--text);
+  font-family:"Playfair Display","Georgia","Times New Roman",serif;
   font-weight:900;
-  font-size:16px;
+  font-size:15.8px;
   background:var(--unit-bg);
   border:1px solid var(--divider);
-  box-shadow:var(--neu-sm);
-  padding:4px 8px;
+  padding:3px 8px;
   border-radius:12px;
 }
 
@@ -418,6 +419,415 @@ img.preview-img{
   border-radius:16px;
   box-shadow:var(--neu-card);
 }
+.btn-row{
+  display:flex;
+  gap:10px;
+}
+.btn-row .btn{margin:8px 0}
+.btn.alt{
+  background:var(--card);
+  color:var(--primary);
+  border:1.5px solid var(--primary);
+  flex:0 0 38%;
+}
+.row{flex-wrap:wrap}
+.row .note-input{
+  display:none;
+  flex:0 0 calc(100% - 32px);
+  margin:2px 0 2px 32px;
+  width:calc(100% - 32px);
+  padding:6px 10px;
+  font-size:15px;
+  font-family:inherit;
+  border:1px solid var(--divider);
+  border-radius:10px;
+  background:var(--card);
+  color:var(--text);
+  outline:none;
+}
+.row.on .note-input{display:block}
+.row .note-input:focus{border-color:var(--primary)}
+.msg-wrap{
+  margin:14px 0 6px;
+}
+.msg-label{
+  display:block;
+  margin-bottom:6px;
+  font-size:15px;
+  font-weight:700;
+  color:var(--primary);
+}
+#msgBox{
+  display:block;
+  width:100%;
+  padding:11px 14px;
+  font-size:16.5px;
+  font-family:inherit;
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--divider);
+  border-radius:16px;
+  box-shadow:var(--neu-inset);
+  outline:none;
+  resize:vertical;
+}
+#msgBox:focus{border-color:var(--primary)}
+.btn.ghost{
+  background:var(--card);
+  color:var(--primary);
+  border:1.5px solid var(--primary);
+  margin-top:0;
+}
+.pv-overlay{
+  position:fixed;
+  inset:0;
+  z-index:999;
+  background:rgba(45, 30, 15, 0.72);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+}
+.pv-box{
+  width:100%;
+  max-width:540px;
+  max-height:100%;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.35);
+}
+.pv-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 14px;
+  background:var(--primary);
+  color:var(--card);
+  font-weight:700;
+  font-size:17px;
+}
+.pv-close{
+  background:var(--card);
+  color:var(--primary);
+  border:0;
+  border-radius:12px;
+  padding:6px 12px;
+  font-weight:700;
+  font-size:14.5px;
+}
+.pv-body{
+  overflow:auto;
+  padding:10px;
+}
+.pv-img{
+  width:100%;
+  display:block;
+  border-radius:12px;
+}
+.pv-load{
+  text-align:center;
+  color:var(--sec-text);
+  font-weight:700;
+  padding:30px 0;
+}
+/* Group aur option rows */
+.row.grow label{font-weight:700}
+.gcount{
+  margin-left:6px;
+  font-size:14px;
+  font-weight:700;
+  color:var(--sec-text);
+  white-space:nowrap;
+}
+.opts{
+  margin:0 0 8px 14px;
+  padding-left:8px;
+  border-left:3px solid var(--unit-bg);
+}
+.row.opt .opt-name{
+  flex:1;
+  min-width:0;
+  padding-left:4px;
+  font-size:18px;
+  font-weight:700;
+}
+.row.opt .qty-input{display:inline-block}
+
+/* Saman sambhalen screen aur form */
+.mrow{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 6px;
+  border-bottom:1px solid var(--divider);
+}
+.m-name{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+.m-name b{font-size:17px}
+.m-name small{
+  color:var(--sec-text);
+  font-size:13px;
+  font-weight:600;
+}
+.m-btn{
+  border:1px solid var(--divider);
+  background:var(--card);
+  color:var(--primary);
+  border-radius:10px;
+  padding:6px 10px;
+  font-size:16px;
+  font-weight:700;
+}
+.m-btn.del-btn{
+  border-color:var(--delete);
+  color:var(--delete);
+}
+.m-head{
+  margin:20px 0 6px;
+  font-weight:700;
+  color:var(--primary);
+}
+.f-lab{
+  display:block;
+  margin:10px 0 4px;
+  font-weight:700;
+  font-size:14.5px;
+  color:var(--primary);
+}
+.f-in{
+  display:block;
+  width:100%;
+  padding:10px 12px;
+  font-size:17px;
+  font-family:inherit;
+  color:var(--text);
+  background:var(--card);
+  border:1px solid var(--divider);
+  border-radius:12px;
+  outline:none;
+}
+.f-in:focus{border-color:var(--primary)}
+/* Card ke buttons, saman milan */
+.card{flex-wrap:wrap}
+.card-actions{
+  flex:0 0 100%;
+  display:flex;
+  gap:8px;
+  margin-top:2px;
+}
+.act{
+  flex:1;
+  padding:8px 6px;
+  border:1px solid var(--primary);
+  background:var(--card);
+  color:var(--primary);
+  border-radius:12px;
+  font-weight:700;
+  font-size:14.5px;
+}
+.mil-sum{
+  background:var(--card);
+  border:1px solid var(--divider);
+  border-radius:16px;
+  padding:10px 14px;
+  margin-bottom:10px;
+  font-size:17px;
+  color:var(--primary);
+  box-shadow:var(--neu-sm);
+}
+.mil-sum small{
+  display:block;
+  color:var(--sec-text);
+  font-size:13px;
+  font-weight:600;
+}
+.row.mil{flex-wrap:wrap}
+.mil-ord{
+  min-width:34px;
+  text-align:center;
+  font-weight:900;
+  font-size:18px;
+  font-family:"Playfair Display","Georgia","Times New Roman",serif;
+}
+.mil-note{
+  display:block;
+  font-size:13px;
+  color:var(--sec-text);
+  font-weight:600;
+}
+.mil-recv{
+  display:none;
+  flex:0 0 100%;
+  align-items:center;
+  gap:8px;
+  padding-left:32px;
+  font-size:15px;
+  font-weight:700;
+  color:var(--primary);
+}
+.row.on .mil-recv{display:flex}
+.mil-qty{
+  width:96px;
+  font-size:17px;
+  font-weight:900;
+  padding:5px 8px;
+  text-align:center;
+  border:1.5px solid var(--primary);
+  border-radius:12px;
+  background:var(--card);
+  color:var(--text);
+  outline:none;
+}
+.mil-flag{font-size:14px;font-weight:700;color:var(--primary)}
+.mil-flag.warn{color:var(--delete)}
+.card.draft{border:1.5px dashed var(--primary)}
+/* Gear button, settings */
+.gear-btn{
+  background:none;
+  border:0;
+  padding:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.gear-btn svg{display:block}
+.gear-btn.spin svg{animation:gearspin .55s ease-in-out}
+@keyframes gearspin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.set-item{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  width:100%;
+  text-align:left;
+  padding:12px 14px;
+  margin:0 0 10px;
+  border:1px solid var(--divider);
+  border-radius:14px;
+  background:var(--card);
+  color:var(--text);
+  font-family:inherit;
+  box-shadow:var(--neu-sm);
+}
+.set-item b{font-size:16.5px;color:var(--primary)}
+.set-item small{font-size:13px;color:var(--sec-text);font-weight:600}
+.set-toggle{
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.set-toggle span{display:flex;flex-direction:column;gap:2px}
+.set-toggle input{width:24px;height:24px;accent-color:var(--primary);flex-shrink:0}
+.btn.warn{border-color:var(--delete);color:var(--delete)}
+/* Pichli quantity ke chips */
+.qty-chips{
+  display:none;
+  flex:0 0 100%;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:2px 0 2px 32px;
+}
+.row.on .qty-chips,.row.opt .qty-chips{display:flex}
+.row.opt .qty-chips{padding-left:4px}
+.chip{
+  min-width:46px;
+  padding:6px 14px;
+  border:1.5px solid var(--primary);
+  background:var(--card);
+  color:var(--primary);
+  border-radius:999px;
+  font-size:17px;
+  font-weight:900;
+  font-family:"Playfair Display","Georgia","Times New Roman",serif;
+  -webkit-tap-highlight-color:transparent;
+}
+.chip.sel{
+  background:var(--primary);
+  color:var(--card);
+}
+/* Tez jodna (bolkar / likhkar) */
+.qa-wrap{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin:10px 0 6px;
+}
+#qa{
+  flex:1;
+  min-width:0;
+  padding:12px 14px;
+  font-size:17px;
+  font-family:inherit;
+  background:var(--card);
+  color:var(--text);
+  border:1.5px solid var(--primary);
+  border-radius:16px;
+  box-shadow:var(--neu-inset);
+  outline:none;
+}
+.qa-mic,.qa-go{
+  flex:0 0 auto;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:1.5px solid var(--primary);
+  background:var(--primary);
+  color:var(--card);
+  font-size:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.qa-go{background:var(--card);color:var(--primary);font-weight:900}
+.qa-mic.listening{
+  background:var(--delete);
+  border-color:var(--delete);
+  animation:micpulse 1s ease-in-out infinite;
+}
+@keyframes micpulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(201,74,56,0.5)}
+  50%{box-shadow:0 0 0 10px rgba(201,74,56,0)}
+}
+.qa-msg{
+  min-height:0;
+  margin:0 0 8px;
+  font-size:15px;
+  font-weight:700;
+  color:var(--primary);
+}
+.qa-msg:empty{display:none}
+.qa-msg.ok{color:#3f6b1f}
+.qa-msg.warn{color:var(--delete)}
+.qa-choice{
+  margin:4px 6px 0 0;
+  padding:7px 12px;
+  border:1.5px solid var(--primary);
+  background:var(--card);
+  color:var(--primary);
+  border-radius:999px;
+  font-size:15px;
+  font-weight:700;
+  font-family:inherit;
+}
+@keyframes flashrow{
+  0%{box-shadow:0 0 0 3px var(--primary)}
+  100%{box-shadow:0 0 0 0 rgba(90,62,30,0)}
+}
+.row.flash{animation:flashrow 1.2s ease-out}
 </style>
 </head>
 
@@ -429,18 +839,22 @@ const SHOP="Pravin Dhiver";
 const PLACE="Kilepar";
 const EXTRA_ROWS=2;
 
-const ITEMS=`आलू|KG
+const GEAR_PATH="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z";
+
+// ===== Saman catalog =====
+// Har line: naam|unit|group   (group khali ho to akela saman)
+const BASE_TEXT=`आलू|KG
 प्याज|KG
-शक्कर|KG
-अरहर दाल|KG
-उड़द दाल|KG
+शक्कर|KG|शक्कर|चीनी
+अरहर दाल|KG|अरहर दाल
+उड़द दाल|KG|उड़द दाल
 बेसन|KG
-सोयाबीन बड़ी|KG
+सोयाबीन बड़ी|KG||सोया बड़ी
 मटर चना|KG
-फल्लीदाना|KG
-अरहर दाल (हल्का)|KG
-उड़द दाल (हल्का)|KG
-सूजी|पैकेट
+फल्लीदाना|KG||मूंगफली,मूँगफली,मुंगफली
+अरहर दाल (हल्का)|KG|अरहर दाल
+उड़द दाल (हल्का)|KG|उड़द दाल
+सूजी|पैकेट||रवा
 रिलैक्स|पैकेट
 आटा|पैकेट
 मैदा|पैकेट
@@ -448,97 +862,202 @@ const ITEMS=`आलू|KG
 डाबर सरसों तेल 20|पैकेट
 जीरा 10|पैकेट
 कुरकुरे|पत्ता
-चिप्स|पत्ता
-टकाटक|पत्ता
+चिप्स|पत्ता|चिप्स
+टकाटक|पत्ता|टकाटक
 चॉकलेट वाला|पत्ता
-संसिल्क शैम्पू|पत्ता
+संसिल्क शैम्पू|पत्ता|संसिल्क
 क्लिनिक प्लस|पत्ता
 मैगी|पत्ता
 चिकन मसाला 5|पत्ता
 चावमीन|पत्ता
-इलायची 5|पत्ता
-इलायची 10|पत्ता
+इलायची 5|पत्ता|इलायची
+इलायची 10|पत्ता|इलायची
 काजू 10|पत्ता
 पास्ता|पत्ता
-संसिल्क|पत्ता
-चिप्स हरा|पत्ता
-चिप्स लाल|पत्ता
-चिप्स नीला|पत्ता
+संसिल्क|पत्ता|संसिल्क
+चिप्स हरा|पत्ता|चिप्स
+चिप्स लाल|पत्ता|चिप्स
+चिप्स नीला|पत्ता|चिप्स
 लाइफबॉय|नग
 एक्सपर्ट|नग
 संतूर|नग
 डेटॉल साबुन 10|नग
-कपिल साबुन|नग
-निरमा 20|नग
-निरमा 10|नग
-निरमा 50|नग
+कपिल साबुन|नग|कपिल साबुन
+निरमा 20|नग|निरमा
+निरमा 10|नग|निरमा
+निरमा 50|नग|निरमा
 क्लोजअप 10|नग
-सरसों तेल ½|नग
-सरसों तेल 200g|नग
+सरसों तेल ½|नग|सरसों तेल
+सरसों तेल 200g|नग|सरसों तेल
 डालडा|नग
 गजब चाय 20|नग
-चायपत्ती 20|नग
+चायपत्ती 20|नग|चायपत्ती
 नारियल|नग
-सरगम 1kg|नग
-सरगम निरमा 10|नग
-अगरबत्ती सेंट वाला 10|नग
+सरगम 1kg|नग|सरगम
+सरगम निरमा 10|नग|सरगम
+अगरबत्ती सेंट वाला 10|नग|अगरबत्ती
 आशिकी|पूड़ा
 गुड़ाखू|पूड़ा
 राजश्री|पूड़ा
-तारा|पूड़ा
+तारा|पूड़ा|तारा
 मिच्चर 5 वाला|पूड़ा
-चायपत्ती 10|पूड़ा
-हल्दी पाउडर 10|पूड़ा
-मिर्च पाउडर 10|पूड़ा
-धनिया पाउडर 10|पूड़ा
-हल्दी पाउडर 20|पूड़ा
-मिर्च पाउडर 20|पूड़ा
-धनिया पाउडर 20|पूड़ा
-क्रैक जैक 5|पूड़ा
-पतंजलि b5|पूड़ा
-पतंजलि b10|पूड़ा
+चायपत्ती 10|पूड़ा|चायपत्ती
+हल्दी पाउडर 10|पूड़ा|हल्दी पाउडर
+मिर्च पाउडर 10|पूड़ा|मिर्च पाउडर
+धनिया पाउडर 10|पूड़ा|धनिया पाउडर
+हल्दी पाउडर 20|पूड़ा|हल्दी पाउडर
+मिर्च पाउडर 20|पूड़ा|मिर्च पाउडर
+धनिया पाउडर 20|पूड़ा|धनिया पाउडर
+क्रैक जैक 5|पूड़ा|क्रैक जैक
+पतंजलि b5|पूड़ा|पतंजलि
+पतंजलि b10|पूड़ा|पतंजलि
 पारले जी|पूड़ा
 नारियल बिस्कुट|पूड़ा
-तम्बाकू|पूड़ा
-अन्नी ब्लैक|पूड़ा
-अन्नी कपरी|पूड़ा
-माचिस 5|पूड़ा
-माचिस|पूड़ा
-अगरबत्ती 10|पूड़ा
-क्रैक जैक|पूड़ा
-दन्तकांति 20|पूड़ा
-दन्तकांति 10|पूड़ा
-तेल 1 लीटर|पेटी
-तेल ½ लीटर|पेटी
-कपिल साबुन|पेटी
+तम्बाकू|पूड़ा||तंबाकू
+अन्नी ब्लैक|पूड़ा|अन्नी
+अन्नी कपरी|पूड़ा|अन्नी
+माचिस 5|पूड़ा|माचिस
+माचिस|पूड़ा|माचिस
+अगरबत्ती 10|पूड़ा|अगरबत्ती
+क्रैक जैक|पूड़ा|क्रैक जैक
+दन्तकांति 20|पूड़ा|दन्तकांति
+दन्तकांति 10|पूड़ा|दन्तकांति
+तेल 1 लीटर|पेटी|तेल
+तेल ½ लीटर|पेटी|तेल
+कपिल साबुन|पेटी|कपिल साबुन
 तोष|पेटी
-बल्ब 60w|पेटी
-बल्ब|पेटी
-तेल (kg)|टिन
-शंकरभोग (kg)|टिन
-शंकरभोग तेल (kg)|टिन
-शंकरभोग तेल|टिन
-शक्कर|बोरी
+बल्ब 60w|पेटी|बल्ब
+बल्ब|पेटी|बल्ब
+तेल (kg)|टिन|तेल
+शंकरभोग (kg)|टिन|शंकरभोग
+शंकरभोग तेल (kg)|टिन|शंकरभोग
+शंकरभोग तेल|टिन|शंकरभोग
+शक्कर|बोरी|शक्कर|चीनी
 सेवई|नग
-सरगम निरमा 1kg|नग
-चुना रंग 10|नग
-चुना रंग 20|नग
-तारा जर्दा|पूड़ा
+सरगम निरमा 1kg|नग|सरगम
+चुना रंग 10|नग|चुना रंग
+चुना रंग 20|नग|चुना रंग
+तारा जर्दा|पूड़ा|तारा
 पेपर|KG
-टकाटक हरा|पत्ता`
-.split("\n").map(l=>l.split("|"));
+टकाटक हरा|पत्ता|टकाटक`;
 
-function getCustomItems(){
+const nfc=s=>String(s==null?"":s).normalize("NFC");
+
+function lsGet(k,d){
   try{
-    const data=JSON.parse(localStorage.getItem("customItems")||"[]");
-    return Array.isArray(data)?data.filter(x=>Array.isArray(x)&&x.length>=2):[];
+    const v=JSON.parse(localStorage.getItem(k));
+    return v==null?d:v;
   }catch(e){
-    return [];
+    return d;
   }
 }
+function lsSet(k,v){
+  try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}
+}
 
-let ALL_ITEMS=[...ITEMS,...getCustomItems()];
+const BASE_ITEMS=(()=>{
+  const used={};
+  return BASE_TEXT.split("\n").map(l=>l.split("|")).map(p=>{
+    const name=nfc(p[0]).trim();
+    const unit=nfc(p[1]).trim();
+    const group=nfc(p[2]).trim();
+    const alias=nfc(p[3]).trim();
+    let id="b:"+name+"|"+unit;
+    if(used[id]){used[id]++;id+="#"+used[id];}else used[id]=1;
+    return {id,name,unit,group,alias};
+  });
+})();
+
+// purane version me jode gaye saman (sirf [naam, unit])
+function legacyCustomItems(){
+  const data=lsGet("customItems",[]);
+  if(!Array.isArray(data))return [];
+  return data
+    .filter(x=>Array.isArray(x)&&x.length>=2)
+    .map(x=>({id:"c:"+nfc(x[0])+"|"+nfc(x[1]),name:nfc(x[0]),unit:nfc(x[1]),group:""}));
+}
+
 let selectedItems={};
+const openGroups=new Set();
+
+let ALL_FULL=[];    // sab saman (hataye hue bhi)
+let CATALOG=[];     // sirf jo hataye nahi gaye
+let CAT_BY_ID={};
+let OPT_GROUP={};   // option ka id -> group ka naam (jab group me 2+ option ho)
+let ENTRIES=[];     // list me dikhne wali rows (akela saman ya group)
+
+function rebuildCatalog(){
+  const edits=lsGet("itemEdits",{});
+  const del=new Set(lsGet("itemDeleted",[]));
+  const custom2=lsGet("customItems2",[]);
+  const raw=[...BASE_ITEMS,...legacyCustomItems(),...(Array.isArray(custom2)?custom2:[])];
+
+  const seen=new Set();
+  ALL_FULL=[];
+  raw.forEach(it=>{
+    if(seen.has(it.id))return;
+    seen.add(it.id);
+    const e=edits[it.id];
+    const m=e
+      ?{id:it.id,name:nfc(e.name),unit:nfc(e.unit),group:nfc(e.group||""),alias:nfc(e.alias!==undefined?e.alias:(it.alias||""))}
+      :{id:it.id,name:nfc(it.name),unit:nfc(it.unit),group:nfc(it.group||""),alias:nfc(it.alias||"")};
+    m.deleted=del.has(it.id);
+    ALL_FULL.push(m);
+  });
+
+  CATALOG=ALL_FULL.filter(x=>!x.deleted);
+  CAT_BY_ID={};
+  CATALOG.forEach(x=>{CAT_BY_ID[x.id]=x;});
+
+  ENTRIES=[];
+  OPT_GROUP={};
+  const gmap=new Map();
+  CATALOG.forEach(it=>{
+    if(it.group){
+      let g=gmap.get(it.group);
+      if(!g){
+        g={type:"group",name:it.group,options:[]};
+        gmap.set(it.group,g);
+        ENTRIES.push(g);
+      }
+      g.options.push(it);
+    }else{
+      ENTRIES.push({type:"item",item:it});
+    }
+  });
+  // sirf ek option wala group ko akela saman maanenge
+  ENTRIES=ENTRIES.map(e=>(e.type==="group"&&e.options.length===1)?{type:"item",item:e.options[0]}:e);
+  ENTRIES.forEach(e=>{
+    if(e.type==="group")e.options.forEach(o=>{OPT_GROUP[o.id]=e.name;});
+  });
+
+  // hataye gaye saman ki selection saaf karna
+  Object.keys(selectedItems).forEach(id=>{
+    if(!CAT_BY_ID[id])delete selectedItems[id];
+  });
+}
+
+// purani list ke naam+unit se saman dhundhna (naam badla ho tab bhi)
+function findByNameUnit(name,unit){
+  const n=nfc(name),u=nfc(unit);
+  let it=CATALOG.find(x=>x.name===n&&x.unit===u);
+  if(it)return it;
+  it=CAT_BY_ID["b:"+n+"|"+u];
+  if(it)return it;
+  const aliases=lsGet("itemAliases",{});
+  const aid=aliases[n+"|"+u];
+  return aid?(CAT_BY_ID[aid]||null):null;
+}
+
+// option ka chhota naam (group ka naam hatakar)
+function optLabel(it,group){
+  let l=it.name;
+  if(group&&l.startsWith(group))l=l.slice(group.length).trim();
+  return l||"सामान्य";
+}
+
+rebuildCatalog();
+
 
 const P=()=>window.Capacitor && window.Capacitor.Plugins;
 const FS=()=>P() && P().Filesystem;
@@ -562,9 +1081,7 @@ function getAutoDate(){
 
 function updateTickCount(){
   const cnt=Object.keys(selectedItems).length;
-  const badge=$("#tickBadge");
   const totalTxt=$("#tickTotal");
-  if(badge)badge.textContent=String(cnt);
   if(totalTxt)totalTxt.textContent=String(cnt);
 }
 
@@ -599,10 +1116,11 @@ function headerHTML(count){
         </div>
       </div>
       <div class="cart-box">
-        <span class="cart-badge" id="tickBadge">${count}</span>
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="#4A2F17">
-          <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.17 14.75l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25z"/>
-        </svg>
+        <button type="button" class="gear-btn" aria-label="सेटिंग">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#4A2F17" aria-hidden="true">
+            <path d="${GEAR_PATH}"/>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -611,7 +1129,7 @@ function headerHTML(count){
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V9h14v10zm0-12H5V5h14v2zM7 11h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2z"/>
         </svg>
-        <span>दिनांक: ${dateStr}</span>
+        <span>दिनांक: <b class="date-val">${dateStr}</b></span>
       </div>
 
       <div class="count-pill">
@@ -623,108 +1141,260 @@ function headerHTML(count){
     </div>
 
     <div class="th-bar">
-      <div>No.</div>
+      <div>क्र.</div>
       <div>सामान सूची</div>
-      <div class="th-c">Quantity</div>
-      <div class="th-c">Unit</div>
+      <div class="th-c">मात्रा</div>
+      <div class="th-c">इकाई</div>
     </div>
   `;
 }
 
-function normalizeCustomSearch(raw){
-  let s=String(raw||"").toLowerCase().trim();
+// ===== Search =====
+// Hindi akshar ko English me badalkar, swar (a e i o u) hata dete hain.
+// Isse "falli", "phalli", "flli", "फल्ली" sab फल्लीदाना se mil jate hain.
+const HINDI_MAP={
+  "फ":"f","श":"s","ष":"s","स":"s",
+  "अ":"a","आ":"a","ा":"a","ॉ":"o","ऑ":"o",
+  "ए":"e","े":"e","ै":"e","ऐ":"e",
+  "उ":"u","ऊ":"u","ु":"u","ू":"u",
+  "क":"k","ख":"k","ग":"g","घ":"g","ङ":"n",
+  "च":"c","छ":"c","ज":"j","झ":"j","ञ":"n",
+  "ट":"t","ठ":"t","ड":"d","ढ":"d","ण":"n",
+  "त":"t","थ":"t","द":"d","ध":"d","न":"n",
+  "प":"p","ब":"b","भ":"b","म":"m",
+  "य":"y","र":"r","ल":"l","ळ":"l","व":"v",
+  "ह":"h","इ":"i","ई":"i","ि":"i","ी":"i",
+  "ऋ":"r","ृ":"r","ओ":"o","ो":"o","औ":"o","ौ":"o",
+  "ं":"n","ँ":"n","ः":"h","़":"","्":""
+};
 
-  s=s
-    .replace(/ph/g,"f")
-    .replace(/sh/g,"s")
-    .replace(/ay/g,"e")
-    .replace(/aa/g,"a")
-    .replace(/ee/g,"i")
-    .replace(/ii/g,"i")
-    .replace(/oo/g,"u")
-    .replace(/uu/g,"u");
-
-  const hindiMap={
-    "फ":"f",
-    "श":"s","ष":"s","स":"s",
-    "अ":"a","आ":"a","ा":"a",
-    "ए":"e","े":"e","ै":"e",
-    "उ":"u","ऊ":"u","ु":"u","ू":"u",
-    "क":"k","ख":"kh","ग":"g","घ":"gh","ङ":"ng",
-    "च":"ch","छ":"chh","ज":"j","झ":"jh","ञ":"ny",
-    "ट":"t","ठ":"th","ड":"d","ढ":"dh","ण":"n",
-    "त":"t","थ":"th","द":"d","ध":"dh","न":"n",
-    "प":"p","ब":"b","भ":"bh","म":"m",
-    "य":"y","र":"r","ल":"l","व":"v",
-    "ह":"h","इ":"i","ई":"i","ि":"i","ी":"i",
-    "ऋ":"ri","ृ":"ri","ओ":"o","ो":"o","औ":"au","ौ":"au",
-    "ं":"n","ँ":"n","ः":"h","़":"","्":""
-  };
-
-  let out="";
+// nk = "ड़" ko "r" maane ya "d" (urad / udad dono se mile)
+function skel(raw,nk){
+  let s=nfc(raw).toLowerCase();
+  s=s.replace(/[ड\u095C]\u093C?/g,m=>m.length>1||m==="\u095C"?(nk||"r"):m);
+  let m="";
   for(const ch of Array.from(s)){
-    out+=Object.prototype.hasOwnProperty.call(hindiMap,ch)?hindiMap[ch]:ch;
+    m+=Object.prototype.hasOwnProperty.call(HINDI_MAP,ch)?HINDI_MAP[ch]:ch;
   }
-
-  return out.replace(/[^a-z0-9]/g,"");
+  m=m
+    .replace(/chh/g,"c").replace(/ch/g,"c")
+    .replace(/ph/g,"f").replace(/sh/g,"s")
+    .replace(/kh/g,"k").replace(/gh/g,"g").replace(/jh/g,"j")
+    .replace(/th/g,"t").replace(/dh/g,"d").replace(/bh/g,"b")
+    .replace(/w/g,"v").replace(/q/g,"k").replace(/z/g,"j")
+    .replace(/½/g,"05");
+  m=m.replace(/[^a-z0-9]/g,"").replace(/[aeiou]/g,"");
+  return m.replace(/(.)\1+/g,"$1");
 }
 
-function searchItems(value){
-  const raw=value.trim();
-  if(!raw)return ALL_ITEMS.map((_,i)=>i);
+// har shabd ka alag skeleton (taaki do shabdon ke beech galat match na ho)
+function wordSkels(text,nk){
+  return nfc(text).split(/[\s()\-\/,]+/).filter(Boolean).map(w=>skel(w,nk)).filter(Boolean);
+}
 
-  const qNorm=normalizeCustomSearch(raw);
-  const qLower=raw.toLowerCase();
-  const results=[];
+function qTokens(q){
+  return nfc(q).trim().split(/\s+/).filter(Boolean).map(t=>({raw:t.toLowerCase(),sk:skel(t,"r")}));
+}
 
-  ALL_ITEMS.forEach((item,i)=>{
-    const itemNameLower=item[0].toLowerCase();
-    const itemUnitLower=item[1].toLowerCase();
-    const itemNorm=normalizeCustomSearch(item[0]);
-    const unitNorm=normalizeCustomSearch(item[1]);
+// k ko w ke kisi bhi hisse se milane ke liye kam se kam kitne badlav (edit) lagenge
+function approxDist(k,w){
+  const m=k.length,n=w.length;
+  let prev=new Array(n+1).fill(0);
+  for(let i=1;i<=m;i++){
+    const cur=[i];
+    for(let j=1;j<=n;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(k[i-1]===w[j-1]?0:1));
+    }
+    prev=cur;
+  }
+  return Math.min(...prev);
+}
 
-    const matched=
-      itemNameLower.includes(qLower) ||
-      itemUnitLower.includes(qLower) ||
-      (qNorm && (itemNorm.includes(qNorm) || unitNorm.includes(qNorm)));
+// do shabdon ke beech poora edit distance
+function lev(a,b){
+  const m=a.length,n=b.length;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){
+    const cur=[i];
+    for(let j=1;j<=n;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    prev=cur;
+  }
+  return prev[n];
+}
 
-    if(matched)results.push(i);
+// -1 = match nahi, chhota number = behtar match
+// fuzzy = true par chhoti spelling galti bhi chalti hai
+function itemScore(it,tokens,fuzzy){
+  if(!tokens.length)return 0;
+  const nm=nfc(it.name).toLowerCase();
+  const nmAll=nm+" "+nfc(it.alias||"").toLowerCase();
+  const extra=(it.unit||"")+" "+(it.group||"")+" "+(it.alias||"");
+  const nameWordsR=wordSkels(it.name,"r");
+  const nameWordsD=wordSkels(it.name,"d");
+  const allWords=[...nameWordsR,...nameWordsD,...wordSkels(extra,"r")];
+  const wholeR=skel(it.name,"r"),wholeD=skel(it.name,"d");
+  const first=[nameWordsR[0]||"",nameWordsD[0]||""];
+  let score=0;
+  for(const t of tokens){
+    if(nmAll.includes(t.raw)){score+=nm.startsWith(t.raw)?0:1;continue;}
+    const k=t.sk;
+    if(k){
+      const hit=k.length===1
+        ?allWords.some(w=>w.startsWith(k))
+        :(allWords.some(w=>w.includes(k))||(k.length>=5&&(wholeR.includes(k)||wholeD.includes(k))));
+      if(hit){score+=first.some(w=>w===k)?0:(first.some(w=>w.startsWith(k))?0.5:1);continue;}
+      if(fuzzy&&k.length>=3){
+        const lim=k.length>=6?2:1;
+        let best=99;
+        const consider=w=>{
+          const d=approxDist(k,w);
+          if(d>lim)return;
+          // jo shabd lambai aur akshar me zyada milta ho wo behtar
+          const c=d+0.1*Math.abs(w.length-k.length)+0.05*lev(k,w);
+          if(c<best)best=c;
+        };
+        allWords.forEach(consider);
+        if(k.length>=5){consider(wholeR);consider(wholeD);}
+        if(best<99){score+=3+best;continue;}
+      }
+    }
+    if(String(it.unit||"").toLowerCase().includes(t.raw)){score+=2;continue;}
+    return -1;
+  }
+  return score;
+}
+
+let onlySelected=false;
+let FREQ={};   // saman ka id -> kitni lists me mangwaya gaya
+
+function computeFreq(){
+  const f={};
+  hist().forEach(e=>{
+    if(!Array.isArray(e.items))return;
+    const seen=new Set();
+    e.items.forEach(r=>{
+      const it=findByNameUnit(r.name,r.unit);
+      if(it&&!seen.has(it.id)){seen.add(it.id);f[it.id]=(f[it.id]||0)+1;}
+    });
+  });
+  return f;
+}
+
+let QTYH={};   // saman ka id -> pichli lists ki quantity (zyada baar aayi wali pehle, max 4)
+
+function computeQtyHist(){
+  const m={};
+  hist().forEach((e,idx)=>{      // hist me sabse nayi list pehle hoti hai
+    if(!Array.isArray(e.items))return;
+    e.items.forEach(r=>{
+      const raw=String(r.qty==null?"":r.qty).trim();
+      const n=parseFloat(raw);
+      if(!raw||raw==="-"||isNaN(n))return;
+      const it=findByNameUnit(r.name,r.unit);
+      if(!it)return;
+      const k=String(n);
+      const o=m[it.id]||(m[it.id]={});
+      if(!o[k])o[k]={q:k,count:0,last:idx};
+      o[k].count++;
+      if(idx<o[k].last)o[k].last=idx;
+    });
+  });
+  const out={};
+  Object.keys(m).forEach(id=>{
+    out[id]=Object.values(m[id])
+      .sort((a,b)=>b.count-a.count||a.last-b.last)
+      .slice(0,4)
+      .map(x=>x.q);
+  });
+  return out;
+}
+
+function entryFreq(e){
+  if(e.type==="item")return FREQ[e.item.id]||0;
+  return e.options.reduce((a,o)=>a+(FREQ[o.id]||0),0);
+}
+
+// sabse nayi saved list jisme saman ki detail (items) saved ho
+function lastItems(){
+  return hist().find(e=>Array.isArray(e.items)&&e.items.length)||null;
+}
+
+// search aur "केवल चुने हुए" ke hisaab se list me dikhne wali rows
+function visibleEntries(){
+  const q=$("#s")?$("#s").value:"";
+  let out=buildVisible(q,false);
+  if(!out.length&&q.trim())out=buildVisible(q,true);
+  return out;
+}
+
+function buildVisible(q,fuzzy){
+  const tokens=qTokens(q);
+  const out=[];
+
+  ENTRIES.forEach((e,pos)=>{
+    if(e.type==="item"){
+      const sc=itemScore(e.item,tokens,fuzzy);
+      if(sc<0)return;
+      if(onlySelected&&!selectedItems[e.item.id])return;
+      out.push({e,opts:null,score:sc,pos});
+    }else{
+      let opts=e.options;
+      let sc=0;
+      if(tokens.length){
+        const gsc=itemScore({name:e.name,unit:"",group:""},tokens,fuzzy);
+        if(gsc>=0){
+          sc=gsc;
+        }else{
+          const m=e.options.map(o=>({o,s:itemScore(o,tokens,fuzzy)})).filter(x=>x.s>=0);
+          if(!m.length)return;
+          opts=m.map(x=>x.o);
+          sc=Math.min(...m.map(x=>x.s));
+        }
+      }
+      if(onlySelected){
+        const any=e.options.some(o=>selectedItems[o.id]);
+        if(!any&&!openGroups.has(e.name))return;
+      }
+      if(!tokens.length&&getSettings().freqTop){
+        opts=[...opts].sort((a,b)=>(FREQ[b.id]||0)-(FREQ[a.id]||0));
+      }
+      out.push({e,opts,score:sc,pos});
+    }
   });
 
-  return results;
-}
-
-function home(){
-  const h=hist();
-  app.innerHTML=`
-    <div class="wrap">
-      ${headerHTML(0)}
-      <button class="btn" id="new">+ नई सूची बनाएं</button>
-      ${
-        h.map(x=>`
-          <div class="card">
-            <div class="info" data-id="${x.id}">
-              <b>${safeText(x.date)}</b>
-              <small>${x.count} सामान</small>
-            </div>
-            <button class="del" data-id="${x.id}">🗑 Delete</button>
-          </div>
-        `).join("") || '<p style="text-align:center;color:var(--sec-text);font-weight:700">अभी कोई सूची सेव नहीं है</p>'
-      }
-    </div>
-  `;
-  $("#new").onclick=entry;
-  document.querySelectorAll(".info").forEach(c=>{c.onclick=()=>view(c.dataset.id);});
-  document.querySelectorAll(".del").forEach(b=>{b.onclick=()=>del(b.dataset.id);});
+  if(fuzzy&&out.length){
+    const mn=Math.min(...out.map(x=>x.score));
+    for(let i=out.length-1;i>=0;i--){if(out[i].score>mn+0.001)out.splice(i,1);}
+  }
+  if(tokens.length){
+    out.sort((a,b)=>a.score-b.score||a.pos-b.pos);
+  }else if(getSettings().freqTop){
+    out.sort((a,b)=>entryFreq(b.e)-entryFreq(a.e)||a.pos-b.pos);
+  }
+  return out;
 }
 
 async function del(id){
-  if(!confirm("Is list ko delete karein?"))return;
+  if(!confirm("इस सूची को delete करें?"))return;
+  // pehle list hatayein, phir image file. File na mile ya plugin atak jaye, tab bhi list hat jaye.
   try{
-    if(FS())await FS().deleteFile({path:`lists/${id}.jpg`,directory:"DATA"});
-  }catch(e){}
-  localStorage.setItem("hist",JSON.stringify(hist().filter(x=>String(x.id)!==String(id))));
+    const left=hist().filter(x=>String(x.id)!==String(id));
+    localStorage.setItem("hist",JSON.stringify(left));
+  }catch(e){
+    alert("Delete नहीं हो पाया: "+e);
+    return;
+  }
   home();
+  try{
+    if(FS()){
+      await Promise.race([
+        FS().deleteFile({path:`lists/${id}.jpg`,directory:"DATA"}),
+        new Promise(r=>setTimeout(r,3000))
+      ]);
+    }
+  }catch(e){}
 }
 
 async function shareBase64Image(b64, id){
@@ -753,108 +1423,393 @@ async function shareBase64Image(b64, id){
 }
 
 async function view(id){
+  let b64=null;
   try{
-    const r=await FS().readFile({path:`lists/${id}.jpg`,directory:"DATA"});
-    app.innerHTML=`
-      <div class="wrap">
-        <div class="top-bar"><button class="back-btn" id="back">‹ वापस</button><span>सेव सूची</span></div>
-        <img class="preview-img" src="data:image/jpeg;base64,${r.data}">
-        <div class="bar">
-          <button class="btn" id="shareSaved">WhatsApp / Share करें</button>
-        </div>
-      </div>
-    `;
-    $("#back").onclick=home;
-    $("#shareSaved").onclick=()=>shareBase64Image(r.data, id);
-  }catch(e){
-    alert("Image open nahi ho payi: "+e);
-    home();
+    if(FS()){
+      const r=await FS().readFile({path:`lists/${id}.jpg`,directory:"DATA"});
+      b64=r.data;
+    }
+  }catch(e){}
+  if(!b64){
+    // image file na ho (jaise Restore ke baad) to saved detail se dobara banate hain
+    const e=hist().find(x=>String(x.id)===String(id));
+    if(e&&Array.isArray(e.items)&&e.items.length){
+      try{
+        b64=await draw4K(
+          e.items.map(r=>({name:r.name,unit:r.unit,qty:r.qty,note:r.note||""})),
+          String(e.date).split(" ")[0],3840,0.98,e.msg||""
+        );
+      }catch(err){}
+    }
   }
+  if(!b64){
+    alert("Image open nahi ho payi");
+    home();
+    return;
+  }
+  app.innerHTML=`
+    <div class="wrap">
+      <div class="top-bar"><button class="back-btn" id="back">‹ वापस</button><span>सेव सूची</span></div>
+      <img class="preview-img" src="data:image/jpeg;base64,${b64}">
+      <div class="bar">
+        <button class="btn" id="shareSaved">WhatsApp / Share करें</button>
+      </div>
+    </div>
+  `;
+  $("#back").onclick=home;
+  $("#shareSaved").onclick=()=>shareBase64Image(b64, id);
 }
 
-function addItem(){
-  const name=prompt("नए सामान का नाम लिखें:");
-  if(!name||!name.trim())return;
-  const cleanName=name.trim();
-  const exists=ALL_ITEMS.some(x=>x[0].toLowerCase()===cleanName.toLowerCase());
-  if(exists){alert("यह सामान पहले से सूची में है");return;}
-  const unit=prompt("Unit लिखें (जैसे: KG, नग, पैकेट, पत्ता, पूड़ा, पेटी, टिन):","नग");
-  if(!unit||!unit.trim())return;
-  const item=[cleanName,unit.trim()];
-  const custom=getCustomItems();
-  custom.push(item);
-  localStorage.setItem("customItems",JSON.stringify(custom));
-  ALL_ITEMS.push(item);
-  const currentSearch=$("#s")?$("#s").value:"";
-  renderRows(searchItems(currentSearch));
+// ===== Saman jodna / badalna (form) =====
+function openItemForm(item,onDone){
+  const isEdit=!!item;
+  const groups=[...new Set(CATALOG.map(x=>x.group).filter(Boolean))];
+  const units=["KG","पैकेट","पत्ता","नग","पूड़ा","पेटी","टिन","बोरी"];
+
+  const ov=document.createElement("div");
+  ov.className="pv-overlay";
+  ov.innerHTML=`
+    <div class="pv-box">
+      <div class="pv-top">
+        <span>${isEdit?"सामान बदलें":"नया सामान"}</span>
+        <button class="pv-close" id="ifClose">✕ बंद करें</button>
+      </div>
+      <div class="pv-body">
+        <label class="f-lab" for="ifName">नाम (image में यही आएगा)</label>
+        <input class="f-in" id="ifName" autocomplete="off" value="${safeText(item?item.name:"")}">
+        <label class="f-lab" for="ifUnit">Unit</label>
+        <input class="f-in" id="ifUnit" list="ifUnits" autocomplete="off" value="${safeText(item?item.unit:"नग")}">
+        <datalist id="ifUnits">${units.map(u=>`<option value="${safeText(u)}">`).join("")}</datalist>
+        <label class="f-lab" for="ifGroup">ग्रुप (खाली छोड़ें तो अकेला सामान)</label>
+        <input class="f-in" id="ifGroup" list="ifGroups" autocomplete="off" placeholder="जैसे: चिप्स" value="${safeText(item?item.group:"")}">
+        <datalist id="ifGroups">${groups.map(g=>`<option value="${safeText(g)}">`).join("")}</datalist>
+        <label class="f-lab" for="ifAlias">बोलचाल का दूसरा नाम (जैसे: चीनी). कई हों तो , से अलग करें</label>
+        <input class="f-in" id="ifAlias" autocomplete="off" value="${safeText(item?(item.alias||""):"")}">
+        <button class="btn" id="ifSave">सेव करें</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(ov);
+  ov.querySelector("#ifClose").onclick=()=>ov.remove();
+
+  ov.querySelector("#ifSave").onclick=()=>{
+    const name=nfc(ov.querySelector("#ifName").value).trim();
+    const unit=nfc(ov.querySelector("#ifUnit").value).trim();
+    const group=nfc(ov.querySelector("#ifGroup").value).trim();
+    const alias=nfc(ov.querySelector("#ifAlias").value).trim();
+    if(!name){alert("सामान का नाम लिखें");return;}
+    if(!unit){alert("Unit लिखें");return;}
+    const dup=CATALOG.find(x=>x.name===name&&x.unit===unit&&(!item||x.id!==item.id));
+    if(dup){alert("यह सामान (इसी unit के साथ) पहले से सूची में है");return;}
+
+    if(item){
+      const edits=lsGet("itemEdits",{});
+      if(item.name!==name||item.unit!==unit){
+        const al=lsGet("itemAliases",{});
+        al[item.name+"|"+item.unit]=item.id;
+        lsSet("itemAliases",al);
+      }
+      edits[item.id]={name,unit,group,alias};
+      lsSet("itemEdits",edits);
+    }else{
+      const c=lsGet("customItems2",[]);
+      c.push({id:"c:"+Date.now()+"-"+Math.floor(Math.random()*1000),name,unit,group,alias});
+      lsSet("customItems2",c);
+    }
+    rebuildCatalog();
+    ov.remove();
+    if(onDone)onDone();
+  };
 }
 
-function renderRows(indices){
+// ===== Saman sambhalen (edit / delete / wapas laayen) =====
+function manage(){
+  app.innerHTML=`
+    <div class="wrap">
+      <div class="top-bar">
+        <button class="back-btn" id="back">‹ होम</button>
+        <span>सामान सँभालें</span>
+      </div>
+      <input id="ms" type="search" placeholder="search here" autocomplete="off">
+      <button class="add-item" id="mAdd">＋ नया सामान जोड़ें</button>
+      <div id="mList"></div>
+      <div id="mDel"></div>
+    </div>
+  `;
+  $("#back").onclick=home;
+  $("#mAdd").onclick=()=>openItemForm(null,renderManage);
+  $("#ms").oninput=renderManage;
+  renderManage();
+}
+
+function renderManage(){
+  const tokens=qTokens($("#ms")?$("#ms").value:"");
+  const rank=fz=>CATALOG
+    .map((it,pos)=>({it,pos,s:itemScore(it,tokens,fz)}))
+    .filter(x=>x.s>=0);
+  let scored=rank(false);
+  if(!scored.length&&tokens.length)scored=rank(true);
+  scored.sort((a,b)=>{
+    if(tokens.length)return a.s-b.s||a.pos-b.pos;
+    // group wale saman ek saath dikhein
+    return (a.it.group||a.it.name).localeCompare(b.it.group||b.it.name,"hi")||a.pos-b.pos;
+  });
+
+  $("#mList").innerHTML=scored.map(x=>`
+    <div class="mrow" data-id="${safeText(x.it.id)}">
+      <div class="m-name">
+        <b>${safeText(x.it.name)}</b>
+        ${(x.it.group||x.it.alias)?`<small>${x.it.group?"ग्रुप: "+safeText(x.it.group):""}${x.it.group&&x.it.alias?" · ":""}${x.it.alias?"दूसरा नाम: "+safeText(x.it.alias):""}</small>`:""}
+      </div>
+      <span class="unit">${safeText(x.it.unit)}</span>
+      <button class="m-btn" data-act="edit">✏</button>
+      <button class="m-btn del-btn" data-act="del">🗑</button>
+    </div>
+  `).join("")||`<div class="empty-search">कोई सामान नहीं मिला</div>`;
+
+  const dels=ALL_FULL.filter(x=>x.deleted);
+  $("#mDel").innerHTML=dels.length
+    ?`<div class="m-head">हटाए हुए सामान (${dels.length})</div>`+dels.map(x=>`
+      <div class="mrow" data-id="${safeText(x.id)}">
+        <div class="m-name"><b>${safeText(x.name)}</b></div>
+        <span class="unit">${safeText(x.unit)}</span>
+        <button class="m-btn" data-act="restore">↩ वापस</button>
+      </div>
+    `).join("")
+    :"";
+
+  document.querySelectorAll(".m-btn").forEach(b=>{
+    b.onclick=()=>{
+      const id=b.closest(".mrow").dataset.id;
+      const act=b.dataset.act;
+      const it=ALL_FULL.find(x=>x.id===id);
+      if(!it)return;
+      if(act==="edit"){
+        openItemForm(it,renderManage);
+      }else if(act==="del"){
+        if(!confirm(`"${it.name}" (${it.unit}) हटाएं?\n(बाद में "हटाए हुए सामान" से वापस ला सकते हैं)`))return;
+        const d=lsGet("itemDeleted",[]);
+        if(!d.includes(id))d.push(id);
+        lsSet("itemDeleted",d);
+        rebuildCatalog();
+        renderManage();
+      }else if(act==="restore"){
+        lsSet("itemDeleted",lsGet("itemDeleted",[]).filter(x=>x!==id));
+        rebuildCatalog();
+        renderManage();
+      }
+    };
+  });
+}
+
+// ===== Saman chunne wali list =====
+function rowHTML(it,opt,num,label){
+  const s=selectedItems[it.id];
+  const on=!!s;
+  const curQ=on?parseFloat(s.qty):NaN;
+  const chips=QTYH[it.id]||[];
+  const chipsHTML=chips.length
+    ?`<div class="qty-chips">${chips.map(c=>`<button type="button" class="chip ${parseFloat(c)===curQ?"sel":""}" data-q="${safeText(c)}">${safeText(c)}</button>`).join("")}</div>`
+    :"";
+  return `
+    <div class="row ${opt?"opt":""} ${on?"on":""}" data-id="${safeText(it.id)}">
+      ${opt
+        ?`<span class="opt-name">${safeText(label)}</span>`
+        :`<label>
+            <input type="checkbox" class="item-chk" ${on?"checked":""}>
+            <span>${num}. ${safeText(it.name)}</span>
+          </label>`}
+      <input type="text" class="qty-input" inputmode="decimal" placeholder="Qty" value="${on?safeText(s.qty):""}">
+      <span class="unit">${safeText(it.unit)}</span>
+      ${chipsHTML}
+      <input type="text" class="note-input" maxlength="60" placeholder="नोट (जैसे: हल्का वाला, 20 वाला)" value="${on?safeText(s.note||""):""}">
+    </div>
+  `;
+}
+
+function groupHTML(v,num,searching){
+  const g=v.e;
+  const open=openGroups.has(g.name);
+  const show=open||searching;
+  const cnt=g.options.filter(o=>selectedItems[o.id]).length;
+  return `
+    <div class="grp" data-g="${safeText(g.name)}">
+      <div class="row grow ${open?"on":""}">
+        <label>
+          <input type="checkbox" class="g-chk" ${open?"checked":""}>
+          <span>${num}. ${safeText(g.name)}</span>
+          <span class="gcount">${cnt?`(${cnt} चुने)`:""}</span>
+        </label>
+      </div>
+      ${show?`<div class="opts">${v.opts.map(o=>rowHTML(o,true,"",optLabel(o,g.name))).join("")}</div>`:""}
+    </div>
+  `;
+}
+
+function renderRows(){
   const container=$("#itemList");
-  if(!indices.length){
+  const vis=visibleEntries();
+  if(!vis.length){
     container.innerHTML=`<div class="empty-search">कोई सामान नहीं मिला</div>`;
     updateTickCount();
     return;
   }
-  container.innerHTML=indices.map((i,idx)=>`
-    <div class="row ${selectedItems[i]?"on":""}" id="r${i}">
-      <label>
-        <input type="checkbox" class="item-chk" data-i="${i}" ${selectedItems[i]?"checked":""}>
-        <span>${String(idx+1).padStart(2,"0")}. ${safeText(ALL_ITEMS[i][0])}</span>
-      </label>
-      <input
-        type="text"
-        class="qty-input"
-        inputmode="decimal"
-        id="q${i}"
-        placeholder="Qty"
-        value="${selectedItems[i]?safeText(selectedItems[i].qty):""}"
-      >
-      <span class="unit">${safeText(ALL_ITEMS[i][1])}</span>
-    </div>
-  `).join("");
-
-  indices.forEach(i=>{
-    const rowEl=$("#r"+i);
-    const checkbox=$(`#r${i} .item-chk`);
-    const quantity=$("#q"+i);
-
-    checkbox.onchange=()=>{
-      if(checkbox.checked){
-        selectedItems[i]={qty:quantity.value};
-        rowEl.classList.add("on");
-        setTimeout(()=>quantity.focus(),40);
-      }else{
-        delete selectedItems[i];
-        rowEl.classList.remove("on");
-        quantity.value="";
-      }
-      updateTickCount();
-    };
-
-    quantity.oninput=()=>{
-      let clean=quantity.value.replace(/[^0-9.]/g,"");
-      const parts=clean.split(".");
-      if(parts.length>2){
-        clean=parts[0]+"."+parts.slice(1).join("");
-      }
-      quantity.value=clean;
-      if(!selectedItems[i]){
-        selectedItems[i]={qty:clean};
-        checkbox.checked=true;
-        rowEl.classList.add("on");
-        updateTickCount();
-      }else{
-        selectedItems[i].qty=clean;
-      }
-    };
-  });
-
+  const searching=!!($("#s")&&$("#s").value.trim());
+  container.innerHTML=vis.map((v,idx)=>{
+    const num=String(idx+1).padStart(2,"0");
+    return v.e.type==="item"?rowHTML(v.e.item,false,num,""):groupHTML(v,num,searching);
+  }).join("");
   updateTickCount();
 }
 
-function entry(){
+function updateGroupCount(grpEl,gname){
+  const entry=ENTRIES.find(x=>x.type==="group"&&x.name===gname);
+  const cnt=entry?entry.options.filter(o=>selectedItems[o.id]).length:0;
+  const el=grpEl&&grpEl.querySelector(".gcount");
+  if(el)el.textContent=cnt?`(${cnt} चुने)`:"";
+}
+
+function wireList(){
+  const list=$("#itemList");
+  list.addEventListener("change",saveDraft);
+  list.addEventListener("input",saveDraft);
+
+  // quantity badalte hi chips ka highlight theek karna
+  const syncChips=row=>{
+    const q=row&&row.querySelector(".qty-input");
+    if(!q)return;
+    const cur=parseFloat(q.value);
+    row.querySelectorAll(".chip").forEach(c=>{
+      c.classList.toggle("sel",q.value!==""&&parseFloat(c.dataset.q)===cur);
+    });
+  };
+  list.addEventListener("input",e=>syncChips(e.target.closest(".row")));
+  list.addEventListener("change",e=>syncChips(e.target.closest(".row")));
+
+  // pichli quantity ke button ko touch karne par wo quantity bhar jaye (dobara touch karne par hat jaye)
+  list.addEventListener("click",e=>{
+    const chip=e.target.closest(".chip");
+    if(!chip)return;
+    const row=chip.closest(".row");
+    const q=row.querySelector(".qty-input");
+    q.value=chip.classList.contains("sel")?"":chip.dataset.q;
+    q.dispatchEvent(new Event("input",{bubbles:true}));
+  });
+
+  list.onchange=e=>{
+    const t=e.target;
+    if(t.classList.contains("item-chk")){
+      const row=t.closest(".row");
+      const id=row.dataset.id;
+      const q=row.querySelector(".qty-input");
+      const n=row.querySelector(".note-input");
+      if(t.checked){
+        selectedItems[id]={qty:q.value,note:n.value};
+        row.classList.add("on");
+        setTimeout(()=>q.focus(),40);
+      }else{
+        delete selectedItems[id];
+        row.classList.remove("on");
+        q.value="";
+        n.value="";
+      }
+      updateTickCount();
+    }else if(t.classList.contains("g-chk")){
+      const gname=t.closest(".grp").dataset.g;
+      const entry=ENTRIES.find(x=>x.type==="group"&&x.name===gname);
+      if(t.checked){
+        openGroups.add(gname);
+        renderRows();
+      }else{
+        const filled=entry?entry.options.filter(o=>selectedItems[o.id]):[];
+        if(filled.length&&!confirm("इस ग्रुप में भरी हुई quantity हट जाएगी। ठीक है?")){
+          t.checked=true;
+          return;
+        }
+        filled.forEach(o=>{delete selectedItems[o.id];});
+        openGroups.delete(gname);
+        renderRows();
+      }
+    }
+  };
+
+  list.oninput=e=>{
+    const t=e.target;
+    const row=t.closest(".row");
+    if(!row||!row.dataset.id)return;
+    const id=row.dataset.id;
+    if(!CAT_BY_ID[id])return;
+    const q=row.querySelector(".qty-input");
+    const n=row.querySelector(".note-input");
+    const gname=OPT_GROUP[id];
+
+    if(t.classList.contains("qty-input")){
+      let clean=q.value.replace(/[^0-9.]/g,"");
+      const parts=clean.split(".");
+      if(parts.length>2)clean=parts[0]+"."+parts.slice(1).join("");
+      q.value=clean;
+
+      if(!selectedItems[id]){
+        if(clean==="")return;
+        selectedItems[id]={qty:clean,note:n.value};
+        row.classList.add("on");
+        if(gname){
+          const grp=t.closest(".grp");
+          if(!openGroups.has(gname)){
+            openGroups.add(gname);
+            const gc=grp.querySelector(".g-chk");
+            if(gc)gc.checked=true;
+            const gr=grp.querySelector(".grow");
+            if(gr)gr.classList.add("on");
+          }
+          updateGroupCount(grp,gname);
+        }else{
+          const c=row.querySelector(".item-chk");
+          if(c)c.checked=true;
+        }
+        updateTickCount();
+      }else if(gname&&clean===""){
+        // option ki quantity mita di to wo image se hat jayega
+        delete selectedItems[id];
+        row.classList.remove("on");
+        n.value="";
+        updateGroupCount(t.closest(".grp"),gname);
+        updateTickCount();
+      }else{
+        selectedItems[id].qty=clean;
+      }
+    }else if(t.classList.contains("note-input")){
+      if(selectedItems[id])selectedItems[id].note=n.value;
+    }
+  };
+}
+
+function entry(prefill,draft){
   selectedItems={};
+  curDraftId=draft?draft.id:null;
+  draftDirty=false;
+  FREQ=computeFreq();
+  QTYH=computeQtyHist();
+  openGroups.clear();
+  onlySelected=false;
+  if(prefill&&Array.isArray(prefill.items)){
+    prefill.items.forEach(r=>{
+      const it=findByNameUnit(r.name,r.unit);
+      if(!it)return;
+      selectedItems[it.id]={qty:r.qty==="-"?"":String(r.qty),note:r.note||""};
+      if(OPT_GROUP[it.id])openGroups.add(OPT_GROUP[it.id]);
+    });
+    onlySelected=Object.keys(selectedItems).length>0;
+  }
+  let draftMsg="";
+  if(draft&&draft.sel){
+    Object.keys(draft.sel).forEach(id=>{
+      if(CAT_BY_ID[id])selectedItems[id]=draft.sel[id];
+    });
+    (draft.open||[]).forEach(g=>openGroups.add(g));
+    draftMsg=draft.msg||"";
+    onlySelected=Object.keys(selectedItems).length>0;
+  }
   app.innerHTML=`
     <div class="wrap">
       <div class="top-bar">
@@ -862,19 +1817,834 @@ function entry(){
         <span>सामान चुनें</span>
       </div>
       ${headerHTML(0)}
+      <div class="qa-wrap">
+        <input id="qa" type="text" placeholder="बोलें या लिखें: आलू 5 किलो" autocomplete="off">
+        <button type="button" id="qaMic" class="qa-mic" aria-label="बोलें">🎤</button>
+        <button type="button" id="qaGo" class="qa-go" aria-label="जोड़ें">✔</button>
+      </div>
+      <div id="qaMsg" class="qa-msg"></div>
       <input id="s" type="search" placeholder="search here" autocomplete="off">
       <button class="add-item" id="addItem">＋ नया सामान जोड़ें</button>
+      <button class="add-item" id="onlySel"></button>
       <div id="itemList"></div>
+      <div class="msg-wrap">
+        <label class="msg-label" for="msgBox">✉ संदेश (image के आखिर में आएगा)</label>
+        <textarea id="msgBox" rows="3" maxlength="400" placeholder="जैसे: शक्कर 42 में देना, तेल का रेट tag कर देना"></textarea>
+      </div>
       <div class="bar">
-        <button class="btn" id="exp">WhatsApp शेयर (4K Image)</button>
+        <div class="btn-row">
+          <button class="btn alt" id="prev">👁 Preview</button>
+          <button class="btn" id="exp">WhatsApp शेयर (4K)</button>
+        </div>
+      </div>
+    </div>
+  `;
+  $("#back").onclick=()=>{saveDraftNow();home();};
+  if(draftMsg)$("#msgBox").value=draftMsg;
+  $("#msgBox").addEventListener("input",saveDraft);
+  $("#addItem").onclick=()=>openItemForm(null,renderRows);
+
+  const tog=$("#onlySel");
+  const setTog=()=>{
+    tog.textContent=onlySelected?"☰ सभी सामान दिखाएं":"☑ केवल चुने हुए दिखाएं";
+  };
+  setTog();
+  tog.onclick=()=>{
+    onlySelected=!onlySelected;
+    setTog();
+    renderRows();
+  };
+
+  wireList();
+  renderRows();
+  wireQuick();
+
+  $("#s").oninput=e=>{
+    // search karte hi sabhi saman me dhundhe, taaki naya saman mil sake
+    if(onlySelected&&e.target.value.trim()){
+      onlySelected=false;
+      setTog();
+    }
+    renderRows();
+  };
+  $("#prev").onclick=showPreview;
+  $("#exp").onclick=exportList;
+}
+
+// ===== Adhoori suchiyan (drafts) =====
+// Jo suchi share nahi hui wo apne aap save rehti hai, jab tak aap khud delete na karein
+let draftTimer=null;
+let curDraftId=null;
+let draftDirty=false;
+
+function getDrafts(){
+  const d=lsGet("drafts",[]);
+  return Array.isArray(d)?d:[];
+}
+function setDrafts(d){
+  lsSet("drafts",d);
+}
+
+function draftDate(ts){
+  const d=new Date(ts||Date.now());
+  const dd=String(d.getDate()).padStart(2,"0");
+  const mm=String(d.getMonth()+1).padStart(2,"0");
+  return `${dd}/${mm}/${d.getFullYear()} `+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+}
+
+function removeDraft(id){
+  setDrafts(getDrafts().filter(x=>String(x.id)!==String(id)));
+}
+
+// purane version ka ek akela draft ho to use naye format me badalna
+(function migrateOldDraft(){
+  const old=lsGet("draft",null);
+  if(old&&old.sel&&(Object.keys(old.sel).length||old.msg)){
+    const d=getDrafts();
+    const id=old.ts||Date.now();
+    if(!d.some(x=>String(x.id)===String(id))){
+      d.unshift({id,date:draftDate(id),sel:old.sel,open:old.open||[],msg:old.msg||"",count:Object.keys(old.sel).length});
+      setDrafts(d);
+    }
+  }
+  try{localStorage.removeItem("draft");}catch(e){}
+})();
+
+function saveDraftNow(){
+  clearTimeout(draftTimer);
+  if(!draftDirty||!$("#itemList"))return;   // jab tak kuch badla nahi, save nahi
+  const n=Object.keys(selectedItems).length;
+  const msg=getMessage();
+  if(!n&&!msg){
+    if(curDraftId){removeDraft(curDraftId);curDraftId=null;}
+    return;
+  }
+  if(!curDraftId)curDraftId=Date.now();
+  const d=getDrafts();
+  const prev=d.find(x=>String(x.id)===String(curDraftId));
+  const rec={
+    id:curDraftId,
+    date:draftDate(curDraftId),
+    name:prev&&prev.name?prev.name:"",
+    sel:JSON.parse(JSON.stringify(selectedItems)),
+    open:[...openGroups],
+    msg,
+    count:n
+  };
+  const i=d.findIndex(x=>String(x.id)===String(curDraftId));
+  if(i>=0)d[i]=rec;else d.unshift(rec);
+  setDrafts(d);
+}
+
+function saveDraft(){
+  draftDirty=true;
+  clearTimeout(draftTimer);
+  draftTimer=setTimeout(saveDraftNow,300);
+}
+
+function resumeDraft(id){
+  const d=getDrafts().find(x=>String(x.id)===String(id));
+  if(d)entry(null,d);
+}
+
+// ===== Saman milan =====
+function saveHist(h){
+  localStorage.setItem("hist",JSON.stringify(h));
+}
+
+function fmtNum(x){
+  return String(Math.round(x*100)/100);
+}
+
+// mangaya hua qty vs aaya hua qty
+function milStatus(ordered,got){
+  const o=parseFloat(ordered),g=parseFloat(got);
+  if(isNaN(o)||isNaN(g)||g>=o)return {state:"full",rest:""};
+  return {state:"part",rest:fmtNum(o-g)};
+}
+
+function milan(id){
+  const h=hist();
+  const e=h.find(x=>String(x.id)===String(id));
+  if(!e||!Array.isArray(e.items)||!e.items.length){
+    alert("इस सूची में सामान की detail सेव नहीं है, इसलिए मिलान नहीं हो सकता");
+    return;
+  }
+  if(!e.recv||typeof e.recv!=="object")e.recv={};
+
+  const rowsHTML=e.items.map((r,i)=>{
+    const rc=e.recv[i];
+    const ok=!!(rc&&rc.ok);
+    const got=ok&&rc.qty!=null?String(rc.qty):"";
+    return `
+      <div class="row mil ${ok?"on":""}" data-i="${i}">
+        <label>
+          <input type="checkbox" class="mil-chk" ${ok?"checked":""}>
+          <span>${String(i+1).padStart(2,"0")}. ${safeText(r.name)}${r.note?`<small class="mil-note">${safeText(r.note)}</small>`:""}</span>
+        </label>
+        <span class="mil-ord">${safeText(r.qty)}</span>
+        <span class="unit">${safeText(r.unit)}</span>
+        <div class="mil-recv">
+          <span>आया:</span>
+          <input type="text" class="mil-qty" inputmode="decimal" placeholder="जितना आया" value="${safeText(got)}">
+          <span class="mil-flag"></span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  app.innerHTML=`
+    <div class="wrap">
+      <div class="top-bar">
+        <button class="back-btn" id="back">‹ होम</button>
+        <span>सामान मिलान</span>
+      </div>
+      <div class="mil-sum"><small>${safeText(e.date)}</small><div id="milSum"></div></div>
+      <button class="add-item" id="milAll">✔ सभी सामान आ गया</button>
+      <div id="milList">${rowsHTML}</div>
+      <div class="bar">
+        <button class="btn" id="milRest">बाकी सामान की नई सूची बनाएं</button>
       </div>
     </div>
   `;
   $("#back").onclick=home;
-  $("#addItem").onclick=addItem;
-  renderRows(ALL_ITEMS.map((_,i)=>i));
-  $("#s").oninput=e=>renderRows(searchItems(e.target.value));
-  $("#exp").onclick=exportList;
+
+  const persist=()=>saveHist(h);
+
+  function refresh(){
+    let ticked=0,part=0;
+    e.items.forEach((r,i)=>{
+      const row=$(`#milList .row[data-i="${i}"]`);
+      const flag=row.querySelector(".mil-flag");
+      const rc=e.recv[i];
+      if(rc&&rc.ok){
+        ticked++;
+        const st=milStatus(r.qty,rc.qty);
+        if(st.state==="part"){
+          part++;
+          flag.textContent=`⚠ कम आया, बाकी ${st.rest}`;
+          flag.className="mil-flag warn";
+        }else{
+          flag.textContent="✔ पूरा";
+          flag.className="mil-flag";
+        }
+      }else{
+        flag.textContent="";
+      }
+    });
+    $("#milSum").innerHTML=`<b>${ticked} / ${e.items.length} आए</b> · बाकी ${e.items.length-ticked}${part?` · कम आया ${part}`:""}`;
+  }
+
+  const list=$("#milList");
+  list.onchange=ev=>{
+    const t=ev.target;
+    if(!t.classList.contains("mil-chk"))return;
+    const row=t.closest(".row");
+    const i=row.dataset.i;
+    const r=e.items[i];
+    const inp=row.querySelector(".mil-qty");
+    if(t.checked){
+      const def=isNaN(parseFloat(r.qty))?"":String(r.qty);
+      e.recv[i]={ok:true,qty:def};
+      inp.value=def;
+      row.classList.add("on");
+    }else{
+      delete e.recv[i];
+      inp.value="";
+      row.classList.remove("on");
+    }
+    persist();
+    refresh();
+  };
+  list.oninput=ev=>{
+    const t=ev.target;
+    if(!t.classList.contains("mil-qty"))return;
+    const row=t.closest(".row");
+    const i=row.dataset.i;
+    let clean=t.value.replace(/[^0-9.]/g,"");
+    const parts=clean.split(".");
+    if(parts.length>2)clean=parts[0]+"."+parts.slice(1).join("");
+    t.value=clean;
+    if(e.recv[i])e.recv[i].qty=clean;
+    persist();
+    refresh();
+  };
+
+  $("#milAll").onclick=()=>{
+    e.items.forEach((r,i)=>{
+      if(!(e.recv[i]&&e.recv[i].ok)){
+        e.recv[i]={ok:true,qty:isNaN(parseFloat(r.qty))?"":String(r.qty)};
+      }
+    });
+    persist();
+    milan(id);
+  };
+
+  $("#milRest").onclick=()=>{
+    const rest=[];
+    e.items.forEach((r,i)=>{
+      const rc=e.recv[i];
+      if(!rc||!rc.ok){
+        rest.push({name:r.name,unit:r.unit,qty:r.qty,note:r.note||""});
+        return;
+      }
+      const st=milStatus(r.qty,rc.qty);
+      if(st.state==="part")rest.push({name:r.name,unit:r.unit,qty:st.rest,note:r.note||""});
+    });
+    if(!rest.length){
+      alert("सब सामान पूरा आ गया 🎉");
+      return;
+    }
+    entry({items:rest});
+  };
+
+  refresh();
+}
+
+// ===== Home =====
+function home(){
+  const h=hist();
+  const last=lastItems();
+  const drafts=getDrafts();
+  const lb=getSettings().lastBackup;
+  const needBackup=(h.length||drafts.length)&&(!lb||daysSince(lb)>30);
+  app.innerHTML=`
+    <div class="wrap">
+      ${headerHTML(0)}
+      <button class="btn" id="new">+ नई सूची बनाएं</button>
+      ${last?`<button class="btn ghost" id="again">↻ पिछली सूची जैसी बनाएं (${safeText(last.date.split(" ")[0])}, ${last.count} सामान)</button>`:""}
+      <button class="btn ghost" id="manage">⚙ सामान सँभालें</button>
+      ${needBackup?`<button class="btn ghost warn" id="bkNow">💾 Backup बनाएं (${lb?daysSince(lb)+" दिन से नहीं बनाया":"अभी तक नहीं बनाया"})</button>`:""}
+      ${drafts.length?`<div class="m-head">📝 अधूरी सूचियाँ (${drafts.length})</div>`+drafts.map(d=>`
+        <div class="card draft">
+          <div class="info dinfo" data-did="${d.id}">
+            <b>${safeText(d.name||d.date)}</b>
+            <small>${d.name?safeText(d.date)+" · ":""}${d.count} सामान · अधूरी${d.msg?" · संदेश है":""}</small>
+          </div>
+          <button class="del ddel" data-did="${d.id}">🗑 Delete</button>
+          <div class="card-actions">
+            <button class="act dact" data-did="${d.id}">✎ जारी रखें</button>
+            <button class="act dnm" data-did="${d.id}">🏷 नाम दें</button>
+          </div>
+        </div>
+      `).join("")+(h.length?`<div class="m-head">✅ भेजी हुई सूचियाँ</div>`:""):""}
+      ${
+        h.map(x=>{
+          const hasItems=Array.isArray(x.items)&&x.items.length;
+          const got=x.recv?Object.values(x.recv).filter(v=>v&&v.ok).length:0;
+          const prog=(hasItems&&got)?` · ${got}/${x.count} आए`:"";
+          return `
+          <div class="card">
+            <div class="info" data-id="${x.id}">
+              <b>${safeText(x.name||x.date)}</b>
+              <small>${x.name?safeText(x.date)+" · ":""}${x.count} सामान${prog}</small>
+            </div>
+            <button class="del" data-id="${x.id}">🗑 Delete</button>
+            ${hasItems?`
+              <div class="card-actions">
+                <button class="act" data-act="milan" data-id="${x.id}">✔ मिलान</button>
+                <button class="act" data-act="copy" data-id="${x.id}">↻ इसी जैसी बनाएं</button>
+              </div>`:""}
+          </div>`;
+        }).join("") || (drafts.length?"":'<p style="text-align:center;color:var(--sec-text);font-weight:700">अभी कोई सूची सेव नहीं है</p>')
+      }
+    </div>
+  `;
+
+  $("#new").onclick=()=>entry();
+  if($("#again"))$("#again").onclick=()=>entry(last);
+  $("#manage").onclick=manage;
+  if($("#bkNow"))$("#bkNow").onclick=()=>exportBackup(null);
+
+  document.querySelectorAll(".dinfo,.dact").forEach(el=>{el.onclick=()=>resumeDraft(el.dataset.did);});
+  document.querySelectorAll(".dnm").forEach(b=>{
+    b.onclick=()=>{
+      const all=getDrafts();
+      const r=all.find(x=>String(x.id)===String(b.dataset.did));
+      if(!r)return;
+      const nm=prompt("इस सूची का नाम लिखें (खाली छोड़ें तो नाम हट जाएगा):",r.name||"");
+      if(nm===null)return;
+      r.name=nm.trim().slice(0,40);
+      setDrafts(all);
+      home();
+    };
+  });
+  document.querySelectorAll(".ddel").forEach(b=>{
+    b.onclick=()=>{
+      if(!confirm("यह अधूरी सूची हटाएं?"))return;
+      removeDraft(b.dataset.did);
+      home();
+    };
+  });
+
+  document.querySelectorAll(".info:not(.dinfo)").forEach(c=>{c.onclick=()=>view(c.dataset.id);});
+  document.querySelectorAll(".del:not(.ddel)").forEach(b=>{b.onclick=()=>del(b.dataset.id);});
+  document.querySelectorAll(".act[data-act]").forEach(b=>{
+    b.onclick=()=>{
+      const id=b.dataset.id;
+      if(b.dataset.act==="milan"){
+        milan(id);
+      }else{
+        const e=hist().find(x=>String(x.id)===String(id));
+        if(e)entry(e);
+      }
+    };
+  });
+}
+
+// ===== Settings (gear), Backup, Restore =====
+const BACKUP_KEYS=["hist","customItems","customItems2","itemEdits","itemDeleted","itemAliases","drafts","appSettings"];
+
+function getSettings(){
+  return Object.assign({freqTop:true},lsGet("appSettings",{}));
+}
+function setSetting(k,v){
+  const st=lsGet("appSettings",{});
+  st[k]=v;
+  lsSet("appSettings",st);
+}
+function daysSince(ts){
+  return Math.floor((Date.now()-ts)/86400000);
+}
+function backupText(){
+  const lb=getSettings().lastBackup;
+  if(!lb)return "अभी तक Backup नहीं बनाया";
+  const d=daysSince(lb);
+  return d<=0?"आख़िरी Backup: आज":`आख़िरी Backup: ${d} दिन पहले`;
+}
+
+function openSettings(){
+  if(document.getElementById("setOv"))return;
+  const st=getSettings();
+  const ov=document.createElement("div");
+  ov.className="pv-overlay";
+  ov.id="setOv";
+  ov.innerHTML=`
+    <div class="pv-box">
+      <div class="pv-top">
+        <span>⚙ सेटिंग</span>
+        <button class="pv-close" id="setClose">✕ बंद करें</button>
+      </div>
+      <div class="pv-body">
+        <button type="button" class="set-item" id="setManage">
+          <b>🛠 सामान सँभालें</b>
+          <small>सामान बदलना, हटाना, ग्रुप बनाना</small>
+        </button>
+        <label class="set-item set-toggle">
+          <span>
+            <b>⭐ ज्यादा मँगाए जाने वाले ऊपर</b>
+            <small>बार बार आने वाले सामान सूची में पहले दिखेंगे</small>
+          </span>
+          <input type="checkbox" id="setFreq" ${st.freqTop?"checked":""}>
+        </label>
+        <button type="button" class="set-item" id="setBackup">
+          <b>💾 Backup बनाएं</b>
+          <small id="setBackupInfo">${backupText()}</small>
+        </button>
+        <button type="button" class="set-item" id="setRestore">
+          <b>📥 Backup से वापस लाएं</b>
+          <small>पहले बनाई हुई Backup file चुनें</small>
+        </button>
+        <input type="file" id="setFile" accept=".json,application/json,text/plain" style="display:none">
+      </div>
+    </div>
+  `;
+  document.body.appendChild(ov);
+
+  const close=()=>ov.remove();
+  ov.onclick=e=>{if(e.target===ov)close();};
+  ov.querySelector("#setClose").onclick=close;
+  ov.querySelector("#setManage").onclick=()=>{
+    saveDraftNow();   // list banate hue aaye ho to wo adhoori list me save ho jaye
+    close();
+    manage();
+  };
+  ov.querySelector("#setFreq").onchange=e=>{
+    setSetting("freqTop",e.target.checked);
+    if($("#itemList"))renderRows();
+  };
+  ov.querySelector("#setBackup").onclick=()=>exportBackup(ov);
+  const file=ov.querySelector("#setFile");
+  ov.querySelector("#setRestore").onclick=()=>file.click();
+  file.onchange=()=>{
+    if(file.files&&file.files[0])importBackup(file.files[0],close);
+    file.value="";
+  };
+}
+
+async function exportBackup(ov){
+  try{
+    const data={};
+    BACKUP_KEYS.forEach(k=>{
+      const raw=localStorage.getItem(k);
+      if(raw!=null){
+        try{data[k]=JSON.parse(raw);}catch(e){}
+      }
+    });
+    data.appSettings=Object.assign({},data.appSettings,{lastBackup:Date.now()});
+    const payload={app:"saman-list",version:1,created:new Date().toISOString(),data};
+    const text=JSON.stringify(payload);
+    const d=new Date();
+    const name=`saman_backup_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;
+
+    if(P()&&P().Share&&FS()){
+      const f=await FS().writeFile({path:name,data:text,directory:"CACHE",encoding:"utf8"});
+      await P().Share.share({title:"Saman List Backup",files:[f.uri]});
+    }else{
+      const blob=new Blob([text],{type:"application/json"});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");
+      a.href=url;
+      a.download=name;
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),2000);
+    }
+    setSetting("lastBackup",Date.now());
+    const info=ov&&ov.querySelector("#setBackupInfo");
+    if(info)info.textContent=backupText();
+    if(!ov&&$("#bkNow"))home();
+  }catch(e){
+    if(!/cancel/i.test(String(e&&e.message||e))){
+      alert("Backup error: "+e);
+    }
+  }
+}
+
+function importBackup(file,close){
+  const rd=new FileReader();
+  rd.onerror=()=>alert("File पढ़ नहीं पाए");
+  rd.onload=()=>{
+    let obj;
+    try{obj=JSON.parse(String(rd.result));}catch(e){alert("यह सही Backup file नहीं है");return;}
+    if(!obj||obj.app!=="saman-list"||!obj.data||typeof obj.data!=="object"){
+      alert("यह Saman List की Backup file नहीं है");
+      return;
+    }
+    const clean=arr=>Array.isArray(arr)
+      ?arr.filter(x=>x&&Number.isFinite(Number(x.id))).map(x=>({...x,id:Number(x.id),count:Number(x.count)||0}))
+      :arr;
+    const data=Object.assign({},obj.data);
+    if(data.hist!==undefined)data.hist=clean(data.hist);
+    if(data.drafts!==undefined)data.drafts=clean(data.drafts);
+    const nl=Array.isArray(data.hist)?data.hist.length:0;
+    const nd=Array.isArray(data.drafts)?data.drafts.length:0;
+    if(!confirm(`Backup में ${nl} भेजी हुई और ${nd} अधूरी सूचियाँ हैं।\nRestore करने पर अभी का सारा data इससे बदल जाएगा। आगे बढ़ें?`))return;
+    BACKUP_KEYS.forEach(k=>{
+      if(data[k]!==undefined)lsSet(k,data[k]);
+      else{try{localStorage.removeItem(k);}catch(e){}}
+    });
+    selectedItems={};
+    openGroups.clear();
+    curDraftId=null;
+    draftDirty=false;
+    rebuildCatalog();
+    if(close)close();
+    home();
+    alert("Restore हो गया ✔");
+  };
+  rd.readAsText(file);
+}
+
+// gear dabane par ghume, phir settings khule
+document.addEventListener("click",e=>{
+  const g=e.target.closest&&e.target.closest(".gear-btn");
+  if(!g||g.classList.contains("spin"))return;
+  g.classList.add("spin");
+  setTimeout(()=>{
+    g.classList.remove("spin");
+    openSettings();
+  },550);
+});
+
+// ===== Tez jodna: bolkar ya likhkar ek saman =====
+// "आलू 5 किलो", "शक्कर 1", "चीनी 10 kg", "आधा किलो आलू" jaisi line samajhta hai.
+const NUMW={};
+Object.entries({
+  "शून्य":0,"एक":1,"दो":2,"तीन":3,"चार":4,"पाँच":5,"पांच":5,"पाच":5,"छह":6,"छः":6,"छे":6,"सात":7,"आठ":8,"नौ":9,"नो":9,
+  "दस":10,"ग्यारह":11,"बारह":12,"तेरह":13,"चौदह":14,"पंद्रह":15,"पन्द्रह":15,"पंद्रा":15,"सोलह":16,"सत्रह":17,"अठारह":18,"उन्नीस":19,
+  "बीस":20,"पच्चीस":25,"तीस":30,"चालीस":40,"पैंतालीस":45,"पचास":50,"साठ":60,"सत्तर":70,"अस्सी":80,"नब्बे":90,"सौ":100,
+  "आधा":0.5,"आधी":0.5,"आधे":0.5,"सवा":1.25,"डेढ़":1.5,"डेढ":1.5,"ढाई":2.5,"अढ़ाई":2.5,"अढाई":2.5,
+  "zero":0,"one":1,"two":2,"three":3,"four":4,"five":5,"six":6,"seven":7,"eight":8,"nine":9,"ten":10,
+  "fifteen":15,"twenty":20,"fifty":50,"half":0.5
+}).forEach(([k,v])=>{NUMW[nfc(k)]=v;});
+
+const UNITW={};
+Object.entries({
+  "किलो":"KG","किलोग्राम":"KG","केजी":"KG","kg":"KG","kilo":"KG","kgs":"KG",
+  "बोरी":"बोरी","बोरा":"बोरी","बोरे":"बोरी","bori":"बोरी",
+  "पैकेट":"पैकेट","पैकट":"पैकेट","packet":"पैकेट",
+  "पत्ता":"पत्ता","पत्ते":"पत्ता","पत्तों":"पत्ता",
+  "नग":"नग","पीस":"नग","piece":"नग",
+  "पूड़ा":"पूड़ा","पुड़ा":"पूड़ा","पुडा":"पूड़ा","पूड़े":"पूड़ा",
+  "पेटी":"पेटी","टिन":"टिन","डिब्बा":"टिन","डब्बा":"टिन"
+}).forEach(([k,v])=>{UNITW[nfc(k)]=v;});
+
+const FILLERW=new Set(["का","की","के","चाहिए","चाहिये","देना","दे","और","भी","लिखो","लिख","जोड़ो","add","please","प्लीज"].map(nfc));
+
+function parseQuick(text){
+  const t=nfc(text).toLowerCase()
+    .replace(/[०-९]/g,d=>String("०१२३४५६७८९".indexOf(d)))
+    .replace(/[,।!?]/g," ")
+    .replace(/(\d)([^\d\s.])/g,"$1 $2");
+  const toks=t.split(/\s+/).filter(Boolean);
+  const parts=[];
+  let unitHint="";
+  toks.forEach(w=>{
+    if(/^\d+(\.\d+)?$/.test(w)){parts.push({t:"num",w,v:parseFloat(w)});return;}
+    if(Object.prototype.hasOwnProperty.call(NUMW,w)){parts.push({t:"num",w:String(NUMW[w]),v:NUMW[w]});return;}
+    if(Object.prototype.hasOwnProperty.call(UNITW,w)){unitHint=UNITW[w];return;}
+    if(FILLERW.has(w))return;
+    parts.push({t:"word",w});
+  });
+  let qi=-1;
+  parts.forEach((p,i)=>{if(p.t==="num")qi=i;});
+  const nums=parts.filter(p=>p.t==="num").length;
+  const qty=qi>=0?parts[qi].v:null;
+  const nameWords=parts.filter((p,i)=>i!==qi).map(p=>p.w);
+  return {qty,nums,nameWords,unitHint};
+}
+
+function isExactName(it,sp,spD){
+  const names=[it.name,...String(it.alias||"").split(",").map(x=>x.trim()).filter(Boolean)];
+  return names.some(n=>{
+    const a=skel(n,"r"),b=skel(n,"d");
+    return a&&(a===sp||a===spD||b===sp||b===spD);
+  });
+}
+
+// naam ke shabdon se saman dhundhna. exact = poora naam bilkul mel khata hai
+function findCands(words,fuzzy){
+  if(!words.length)return {cands:[],exact:false};
+  const tokens=words.map(w=>({raw:nfc(w).toLowerCase(),sk:skel(w,"r")}));
+  const joined=words.join(" ");
+  const sp=skel(joined,"r"),spD=skel(joined,"d");
+  const ms=[];
+  CATALOG.forEach(it=>{
+    const s=itemScore(it,tokens,fuzzy);
+    if(s>=0)ms.push({it,s});
+  });
+  if(!ms.length)return {cands:[],exact:false};
+  const ex=ms.filter(m=>isExactName(m.it,sp,spD));
+  if(ex.length)return {cands:ex.map(m=>m.it),exact:true,fuzzy:!!fuzzy};
+  const min=Math.min(...ms.map(m=>m.s));
+  return {cands:ms.filter(m=>m.s===min).map(m=>m.it),exact:false,fuzzy:!!fuzzy};
+}
+
+// pehle seedha dhundho, na mile to chhoti spelling galti maaf karke
+function findCandsAuto(words){
+  let r=findCands(words,false);
+  if(!r.cands.length)r=findCands(words,true);
+  return r;
+}
+
+function nameHasNumber(name,v){
+  return (String(name).match(/\d+(\.\d+)?/g)||[]).some(x=>parseFloat(x)===v);
+}
+
+// ek hi naam ke do unit (जैसे शक्कर KG / बोरी): quantity dekhkar sahi wala chunna
+function chooseByQty(cands,qty){
+  const withHist=cands.filter(c=>(QTYH[c.id]||[]).some(x=>parseFloat(x)===qty));
+  if(withHist.length===1)return withHist[0];
+  const bori=cands.find(c=>c.unit==="बोरी");
+  const kg=cands.find(c=>c.unit==="KG");
+  if(bori&&kg&&cands.length===2){
+    if(qty<=2)return bori;
+    if(qty>=5)return kg;
+  }
+  return null;
+}
+
+function showQuickMsg(html,cls){
+  const el=$("#qaMsg");
+  if(!el)return;
+  el.className="qa-msg "+(cls||"");
+  el.innerHTML=html;
+}
+
+function applyQuickItem(it,qty,hint){
+  const q=(qty==null)?"":String(qty);
+  const prev=selectedItems[it.id];
+  selectedItems[it.id]={qty:q,note:prev?(prev.note||""):""};
+  if(OPT_GROUP[it.id])openGroups.add(OPT_GROUP[it.id]);
+  const s=$("#s");
+  if(s&&s.value)s.value="";
+  renderRows();
+  saveDraft();
+  const row=[...document.querySelectorAll("#itemList .row")].find(r=>r.dataset.id===it.id);
+  if(row){
+    row.scrollIntoView({block:"center",behavior:"smooth"});
+    row.classList.add("flash");
+    setTimeout(()=>row.classList.remove("flash"),1300);
+    if(!q){
+      const qi=row.querySelector(".qty-input");
+      if(qi)qi.focus();
+    }
+  }
+  const h=hint?` <small>(“${safeText(hint)}” से मिला)</small>`:"";
+  showQuickMsg((q
+    ?`✔ ${safeText(it.name)} · ${safeText(q)} · ${safeText(it.unit)}`
+    :`✔ ${safeText(it.name)} (${safeText(it.unit)}) — quantity भरें`)+h,"ok");
+}
+
+function quickAdd(text){
+  const r=parseQuick(text);
+  if(!r.nameWords.length){
+    showQuickMsg("सामान का नाम समझ नहीं आया। जैसे बोलें: आलू 5 किलो","warn");
+    return;
+  }
+  let qty=r.qty;
+  let res=findCandsAuto(r.nameWords);
+
+  // "जीरा 10" / "निरमा 10": ye sankhya saman ke naam ka hissa ho sakti hai, quantity nahi
+  if(r.nums===1&&res.cands.length&&res.cands.some(c=>nameHasNumber(c.name,qty))){
+    const res2=findCandsAuto([...r.nameWords,String(qty)]);
+    if(res2.cands.length===1){
+      applyQuickItem(res2.cands[0],"");
+      return;
+    }
+  }
+
+  if(!res.cands.length){
+    showQuickMsg(r.nums>=2
+      ?"एक बार में एक ही सामान बोलें, जैसे: आलू 5 किलो"
+      :`❓ "${safeText(r.nameWords.join(" "))}" नहीं मिला। दूसरे शब्द से बोलें या search करें`,"warn");
+    return;
+  }
+  let cands=res.cands;
+  if(r.unitHint&&cands.length>1){
+    const f=cands.filter(c=>c.unit===r.unitHint);
+    if(f.length)cands=f;
+  }
+  if(cands.length===1){
+    applyQuickItem(cands[0],qty,(res.fuzzy||!res.exact)?r.nameWords.join(" "):"");
+    return;
+  }
+  if((res.exact||cands.every(c=>c.name===cands[0].name))&&qty!=null){
+    const pick=chooseByQty(cands,qty);
+    if(pick){
+      applyQuickItem(pick,qty);
+      return;
+    }
+  }
+  // ek se zyada mel: option ke button
+  const qs=qty==null?"":String(qty);
+  showQuickMsg(
+    `कौन सा? `+cands.slice(0,6).map(c=>
+      `<button type="button" class="qa-choice" data-id="${safeText(c.id)}" data-q="${safeText(qs)}">${safeText(c.name)} · ${qs?safeText(qs)+" ":""}${safeText(c.unit)}</button>`
+    ).join(""),"ask");
+}
+
+function submitQuick(){
+  const qa=$("#qa");
+  if(!qa)return;
+  const t=qa.value.trim();
+  if(!t)return;
+  qa.value="";
+  quickAdd(t);
+}
+
+// ===== Awaaz (voice) =====
+let voiceState=null;
+
+function getSR(){
+  const pl=P()&&P().SpeechRecognition;
+  if(pl)return {type:"cap",plugin:pl};
+  const W=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(W)return {type:"web",ctor:W};
+  return null;
+}
+
+async function toggleVoice(){
+  const qa=$("#qa"),mic=$("#qaMic");
+  if(!qa||!mic)return;
+  if(voiceState){voiceState.stop();return;}
+  const sr=getSR();
+  if(!sr){
+    showQuickMsg("🎤 इस फोन में आवाज़ वाला plugin नहीं जुड़ा है। Keyboard के 🎤 से बोलकर box भरें, फिर ✔ दबाएं।","warn");
+    qa.focus();
+    return;
+  }
+  qa.value="";
+  showQuickMsg("🎤 सुन रहा हूँ… एक सामान बोलिए (जैसे: आलू 5 किलो)","info");
+  mic.classList.add("listening");
+  let last="",done=false,cleanup=()=>{};
+
+  const finish=()=>{
+    if(done)return;
+    done=true;
+    cleanup();
+    voiceState=null;
+    mic.classList.remove("listening");
+    if(!qa.value.trim()&&last)qa.value=last;
+    if(qa.value.trim())submitQuick();
+    else showQuickMsg("सुनाई नहीं दिया, फिर से 🎤 दबाएं","warn");
+  };
+
+  try{
+    if(sr.type==="cap"){
+      const plug=sr.plugin;
+      if(plug.checkPermissions){
+        const perm=await plug.checkPermissions();
+        if(perm&&perm.speechRecognition&&perm.speechRecognition!=="granted"){
+          const rq=plug.requestPermissions?await plug.requestPermissions():perm;
+          if(!rq||rq.speechRecognition!=="granted"){
+            mic.classList.remove("listening");
+            showQuickMsg("माइक की अनुमति नहीं मिली। फोन की settings में Saman List को Microphone की अनुमति दें","warn");
+            return;
+          }
+        }
+      }
+      const handles=[];
+      handles.push(await plug.addListener("partialResults",d=>{
+        const t=(d&&d.matches&&d.matches[0])||"";
+        if(t){last=t;qa.value=t;}
+      }));
+      handles.push(await plug.addListener("listeningState",d=>{
+        if(d&&d.status==="stopped")finish();
+      }));
+      cleanup=()=>handles.forEach(h=>{try{h.remove();}catch(e){}});
+      voiceState={stop:()=>{try{plug.stop();}catch(e){} finish();}};
+      setTimeout(()=>{if(!done){try{plug.stop();}catch(e){} finish();}},12000);
+      await plug.start({language:"hi-IN",maxResults:1,partialResults:true,popup:false});
+    }else{
+      const r=new sr.ctor();
+      r.lang="hi-IN";
+      r.interimResults=true;
+      r.continuous=false;
+      r.maxAlternatives=1;
+      r.onresult=e=>{
+        const t=Array.from(e.results).map(x=>x[0].transcript).join(" ");
+        last=t;
+        qa.value=t;
+      };
+      r.onerror=()=>{};
+      r.onend=()=>finish();
+      voiceState={stop:()=>{try{r.stop();}catch(e){}}};
+      r.start();
+    }
+  }catch(e){
+    done=true;
+    cleanup();
+    voiceState=null;
+    mic.classList.remove("listening");
+    showQuickMsg("आवाज़ शुरू नहीं हो पाई: "+safeText(e&&e.message||e),"warn");
+  }
+}
+
+function wireQuick(){
+  const qa=$("#qa");
+  if(!qa)return;
+  qa.onkeydown=e=>{
+    if(e.key==="Enter"){e.preventDefault();submitQuick();}
+  };
+  $("#qaGo").onclick=submitQuick;
+  $("#qaMic").onclick=toggleVoice;
+  $("#qaMsg").onclick=e=>{
+    const b=e.target.closest&&e.target.closest(".qa-choice");
+    if(!b)return;
+    const it=CAT_BY_ID[b.dataset.id];
+    if(it)applyQuickItem(it,b.dataset.q===""?null:b.dataset.q);
+  };
 }
 
 function loadImageFile(src){
@@ -982,33 +2752,6 @@ function drawSolidWithLightPatternBox(g, x, y, w, h, r, solidFill, bgImg, fullDr
   }
 }
 
-function drawNeuRowBox(g, x, y, w, h, r, fillStyle){
-  g.save();
-  g.shadowColor = "rgba(255, 252, 242, 0.92)";
-  g.shadowBlur = 14;
-  g.shadowOffsetX = -6;
-  g.shadowOffsetY = -6;
-  drawRoundedRectPath(g, x, y, w, h, r);
-  g.fillStyle = fillStyle;
-  g.fill();
-  g.restore();
-
-  g.save();
-  g.shadowColor = "rgba(166, 146, 118, 0.36)";
-  g.shadowBlur = 14;
-  g.shadowOffsetX = 6;
-  g.shadowOffsetY = 6;
-  drawRoundedRectPath(g, x, y, w, h, r);
-  g.fillStyle = fillStyle;
-  g.fill();
-  g.restore();
-
-  drawRoundedRectPath(g, x, y, w, h, r);
-  g.strokeStyle = "rgba(255, 248, 225, 0.92)";
-  g.lineWidth = 2;
-  g.stroke();
-}
-
 function drawCanvasLocationPin(g, cx, cy, size = 24, color = "#4A2F17"){
   g.save();
   g.fillStyle = color;
@@ -1053,57 +2796,94 @@ function drawCanvasThreeLinesIcon(g, x, y, size = 26, color = "#FFF8E1"){
   g.restore();
 }
 
-function drawCanvasCartIcon(g, cx, cy, size = 40, color = "#4A2F17"){
+function drawCanvasGearIcon(g, cx, cy, size = 42, color = "#4A2F17"){
   g.save();
-  g.fillStyle = color;
   const s = size / 24;
-  g.translate(cx - (size / 2), cy - (size / 2));
+  g.translate(cx - size / 2, cy - size / 2);
   g.scale(s, s);
+  g.fillStyle = color;
+  g.fill(new Path2D(GEAR_PATH));
+  g.restore();
+}
 
+function drawBottomWaves(g, W, H){
+  // light beige wave
+  g.fillStyle = "#E7D3B1";
   g.beginPath();
-  g.arc(7, 20, 2, 0, Math.PI * 2);
-  g.arc(17, 20, 2, 0, Math.PI * 2);
-  g.fill();
-
-  g.beginPath();
-  g.moveTo(7.17, 14.75);
-  g.lineTo(7.2, 14.63);
-  g.lineTo(8.1, 13);
-  g.lineTo(15.55, 13);
-  g.lineTo(17.3, 11.97);
-  g.lineTo(20.88, 5.48);
-  g.arc(20, 4, 1, 0, Math.PI * 1.5);
-  g.lineTo(5.21, 4);
-  g.lineTo(4.27, 2);
-  g.lineTo(1, 2);
-  g.lineTo(1, 4);
-  g.lineTo(3, 4);
-  g.lineTo(6.6, 11.59);
-  g.lineTo(5.25, 14.03);
-  g.arc(7, 17, 2, Math.PI * 0.5, Math.PI);
-  g.lineTo(19, 17);
-  g.lineTo(19, 15);
-  g.lineTo(7.42, 15);
-  g.arc(7.17, 14.75, 0.25, 0, Math.PI * 2);
+  g.moveTo(0, H - 110);
+  g.bezierCurveTo(W * 0.30, H - 170, W * 0.65, H - 50, W, H - 100);
+  g.lineTo(W, H);
+  g.lineTo(0, H);
   g.closePath();
   g.fill();
 
-  g.restore();
+  // dark brown wave
+  g.fillStyle = "#4A2F17";
+  g.beginPath();
+  g.moveTo(0, H - 70);
+  g.bezierCurveTo(W * 0.30, H - 130, W * 0.65, H - 20, W, H - 60);
+  g.lineTo(W, H);
+  g.lineTo(0, H);
+  g.closePath();
+  g.fill();
 }
 
 function getAutoVirtualWidth(itemCount){
   if(itemCount <= 8)return 1080;
-  if(itemCount <= 18)return 1260;
-  if(itemCount <= 30)return 1440;
-  return 1560;
+  return 1260;
 }
 
-async function draw4K(rows, dateStr){
-  const W = getAutoVirtualWidth(rows.length);
-  const targetWidth = 3840;
-  const S = targetWidth / W;
+function wrapCanvasText(g, text, maxW){
+  const out = [];
+  String(text).split(/\r?\n/).forEach(par => {
+    if(!par.trim()){ out.push(""); return; }
+    let line = "";
+    par.trim().split(/\s+/).forEach(word => {
+      const test = line ? line + " " + word : word;
+      if(g.measureText(test).width <= maxW){ line = test; return; }
+      if(line) out.push(line);
+      if(g.measureText(word).width > maxW){
+        let chunk = "";
+        for(const ch of Array.from(word)){
+          if(g.measureText(chunk + ch).width > maxW){ out.push(chunk); chunk = ch; }
+          else chunk += ch;
+        }
+        line = chunk;
+      }else{
+        line = word;
+      }
+    });
+    out.push(line);
+  });
+  return out;
+}
 
-  const extraRows = typeof EXTRA_ROWS === "number" ? EXTRA_ROWS : 2;
+async function draw4K(rows, dateStr, targetWidth = 3840, quality = 0.98, message = ""){
+  const W = getAutoVirtualWidth(rows.length);
+  let S = targetWidth / W;
+
+  const HF = '"Noto Sans Devanagari","Segoe UI",sans-serif';
+  const SERIF = '"Playfair Display","Georgia","Times New Roman",serif';
+
+  // item note aur last wale message ka hisaab
+  const noteExtra = 34;
+  const hasNote = r => !!(r.note && String(r.note).trim());
+  const noteCount = rows.filter(hasNote).length;
+
+  const msgText = String(message || "").trim();
+  const hasMsg = msgText.length > 0;
+  const msgPad = 24, msgLabelH = 40, msgLineH = 46;
+  let msgLines = [];
+  if(hasMsg){
+    const mg = document.createElement("canvas").getContext("2d");
+    mg.font = `bold 34px ${HF}`;
+    msgLines = wrapCanvasText(mg, msgText, (W - 48) - 64);
+  }
+  const msgBoxH = hasMsg ? (msgPad + msgLabelH + msgLines.length * msgLineH + msgPad) : 0;
+  const msgBlockH = hasMsg ? (msgBoxH + 20) : 0;
+
+  // message ho to extra khali rows ki jagah nahi chahiye
+  const extraRows = hasMsg ? 0 : (typeof EXTRA_ROWS === "number" ? EXTRA_ROWS : 2);
   const topY = 56;
   const topH = 156;
   const metaY = topY + topH + 16;
@@ -1111,15 +2891,20 @@ async function draw4K(rows, dateStr){
   const thY = metaY + metaH + 16;
   const thH = 78;
   const startY = thY + thH + 20;
-  const rowH = 104;
-  const pillHeight = 84;
   const totalSlots = rows.length + extraRows;
-  const contentH = startY + (totalSlots * rowH) + 24;
+  // 26-27 items tak rowH 78 hi rehta hai; usse zyada par thoda kam hota hai
+  // taaki image lagbhag ek phone screen (20:9) me fit rahe
+  const fitH = Math.round(W * (20 / 9));
+  const rowH = Math.max(64, Math.min(78, Math.floor((fitH - startY - 140 - msgBlockH - noteCount * noteExtra) / totalSlots)));
+  const pillHeight = rowH - 16;
+  const contentH = startY + (totalSlots * rowH) + (noteCount * noteExtra) + msgBlockH + 140;
   const minFullScreenH = Math.round(W * (16 / 9));
   const H = Math.max(contentH, minFullScreenH);
 
   const c = document.createElement("canvas");
-  c.width = targetWidth;
+  const MAX_CANVAS_H = 16000;
+  if(H * S > MAX_CANVAS_H) S = MAX_CANVAS_H / H;
+  c.width = Math.round(W * S);
   c.height = Math.ceil(H * S);
 
   const g = c.getContext("2d");
@@ -1128,7 +2913,6 @@ async function draw4K(rows, dateStr){
   const L = 24;
   const R = W - 24;
   const boxW = R - L;
-  const HF = '"Noto Sans Devanagari","Segoe UI",sans-serif';
 
   // 1. Background
   g.fillStyle = "#F8F4E7";
@@ -1195,7 +2979,7 @@ async function draw4K(rows, dateStr){
   g.fillStyle = "#2D2D2D";
   g.textBaseline = "alphabetic";
   g.textAlign = "left";
-  g.font = `bold 51px ${HF}`;
+  g.font = `italic bold 54px ${SERIF}`;
   g.fillText(SHOP, L + 162, topY + 70);
 
   drawCanvasLocationPin(g, L + 174, topY + 108, 27, "#4A2F17");
@@ -1203,7 +2987,7 @@ async function draw4K(rows, dateStr){
   g.font = `bold 30px ${HF}`;
   g.fillText(PLACE, L + 195, topY + 117);
 
-  // Divider & Cart Symbol + Count Badge
+  // Divider & Settings (gear) icon
   const divX = R - 138;
   g.strokeStyle = "#D8C4A5";
   g.lineWidth = 2;
@@ -1212,19 +2996,9 @@ async function draw4K(rows, dateStr){
   g.lineTo(divX, topY + topH - 24);
   g.stroke();
 
-  const cartCx = R - 70;
-  const cartCy = topY + topH / 2 + 4;
-  drawCanvasCartIcon(g, cartCx, cartCy, 42, "#4A2F17");
-
-  g.beginPath();
-  g.arc(cartCx + 17, cartCy - 17, 18.5, 0, Math.PI * 2);
-  g.fillStyle = "#4A2F17";
-  g.fill();
-  g.fillStyle = "#FFF8E1";
-  g.font = `bold 20.5px ${HF}`;
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.fillText(String(rows.length), cartCx + 17, cartCy - 16);
+  const gearCx = R - 70;
+  const gearCy = topY + topH / 2;
+  drawCanvasGearIcon(g, gearCx, gearCy, 46, "#4A2F17");
 
   // 3. Date & Total List Bar
   drawSolidWithLightPatternBox(g, L, metaY, boxW, metaH, metaH / 2, "#FFF8E1", bgImg, fullDraw, 0.08, "rgba(255, 248, 225, 0.95)");
@@ -1233,8 +3007,15 @@ async function draw4K(rows, dateStr){
   g.fillStyle = "#5A3E1E";
   g.textAlign = "left";
   g.textBaseline = "middle";
-  g.font = `bold 31px ${HF}`;
-  g.fillText(`दिनांक: ${dateStr}`, L + 68, metaY + metaH / 2 + 1);
+  g.font = `500 31px ${HF}`;
+  g.fillText("दिनांक:", L + 68, metaY + metaH / 2 + 1);
+  const dateX = L + 68 + g.measureText("दिनांक: ").width;
+  g.font = `bold 33px ${HF}`;
+  g.lineWidth = 1.8;
+  g.lineJoin = "round";
+  g.strokeStyle = "#5A3E1E";
+  g.strokeText(dateStr, dateX, metaY + metaH / 2 + 1);   // moti line se tareekh aur gehri
+  g.fillText(dateStr, dateX, metaY + metaH / 2 + 1);
 
   const pillW = 304;
   const pillX = R - pillW - 4;
@@ -1245,86 +3026,178 @@ async function draw4K(rows, dateStr){
   g.fillStyle = "#FFF8E1";
   g.font = `bold 30.5px ${HF}`;
   g.textAlign = "left";
-  g.fillText(`कुल सूची: ${rows.length}`, pillX + 24, metaY + metaH / 2 + 1);
+  g.fillText("कुल सूची:", pillX + 24, metaY + metaH / 2 + 1);
+  const cntX = pillX + 24 + g.measureText("कुल सूची: ").width;
+  g.font = `bold 33px ${HF}`;
+  g.lineWidth = 1.8;
+  g.lineJoin = "round";
+  g.strokeStyle = "#FFF8E1";
+  g.strokeText(String(rows.length), cntX, metaY + metaH / 2 + 1);   // tareekh jaisi moti line
+  g.fillText(String(rows.length), cntX, metaY + metaH / 2 + 1);
   drawCanvasThreeLinesIcon(g, pillX + pillW - 44, metaY + (metaH - 24) / 2, 24, "#FFF8E1");
 
   // 4. Table Heading Box
   drawSolidWithLightPatternBox(g, L, thY, boxW, thH, 24, "#5A3E1E", bgImg, fullDraw, 0.08, "#E7D3B1");
 
   g.fillStyle = "#FFF8E1";
-  g.font = `bold 32.5px ${HF}`;
   g.textBaseline = "middle";
   g.textAlign = "left";
-  g.fillText("No.", L + 32, thY + thH / 2 + 1);
+  g.font = `bold 34px ${HF}`;
+  g.fillText("क्र.", L + 32, thY + thH / 2 + 1);
+  g.font = `bold 34px ${HF}`;
   g.fillText("सामान सूची", L + 146, thY + thH / 2 + 1);
 
   const qtyColX = W - 265;
   const unitColX = R - 102;
   g.textAlign = "center";
-  g.fillText("Quantity", qtyColX, thY + thH / 2 + 1);
-  g.fillText("Unit", unitColX, thY + thH / 2 + 1);
+  g.font = `bold 34px ${HF}`;
+  g.fillText("मात्रा", qtyColX, thY + thH / 2 + 1);
+  g.fillText("इकाई", unitColX, thY + thH / 2 + 1);
 
-  // 5. Rows
+  // 5. Rows (compact, divider line style)
+  let yCur = startY;
   for(let i = 0; i < rows.length; i++){
     const r = rows[i];
-    const y = startY + (i * rowH);
+    const noteOn = hasNote(r);
+    const blockH = rowH + (noteOn ? noteExtra : 0);
+    const y = yCur;
     const cy = y + (pillHeight / 2);
+    yCur += blockH;
 
-    drawNeuRowBox(g, L, y, boxW, pillHeight, 24, "#FFF8E1");
+    // thin divider line instead of separate card
+    g.strokeStyle = "#D8C4A5";
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(L + 10, y + blockH - 8);
+    g.lineTo(R - 10, y + blockH - 8);
+    g.stroke();
+
+    // Item ke neeche chhota note
+    if(noteOn){
+      g.fillStyle = "#6B6B6B";
+      g.font = `bold 28px ${HF}`;
+      g.textAlign = "left";
+      g.textBaseline = "middle";
+      g.fillText(String(r.note).trim(), L + 146, cy + 40, boxW - 146 - 30);
+    }
 
     // Number badge pill
-    drawRoundedRectPath(g, L + 22, cy - 24, 66, 48, 14);
+    drawRoundedRectPath(g, L + 22, cy - 20, 66, 40, 20);
     g.fillStyle = "#EED7B5";
     g.fill();
 
     g.fillStyle = "#2D2D2D";
-    g.font = `bold 32px ${HF}`;
+    g.font = `bold 31.5px ${SERIF}`;
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.fillText(String(i + 1).padStart(2, "0"), L + 55, cy + 1);
 
-    // Saman list font (+2% -> 42px)
+    // Item name
     g.fillStyle = "#2D2D2D";
     g.font = `bold 42px ${HF}`;
     g.textAlign = "left";
     g.fillText(r.name, L + 146, cy + 1, qtyColX - (L + 230));
 
-    // Dark bold Quantity
+    // Quantity
     g.fillStyle = "#2D2D2D";
-    g.font = `900 40px ${HF}`;
+    g.font = `bold 40px ${SERIF}`;
     g.textAlign = "center";
     g.fillText(String(r.qty), qtyColX, cy + 1);
 
     // Unit badge
     const uW = 142;
-    const uH = 50;
+    const uH = 44;
     const uX = unitColX - (uW / 2);
-    drawRoundedRectPath(g, uX, cy - (uH / 2), uW, uH, 16);
+    drawRoundedRectPath(g, uX, cy - (uH / 2), uW, uH, 22);
     g.fillStyle = "#DCC9A3";
     g.fill();
-    g.strokeStyle = "#C4AF87";
-    g.lineWidth = 1.8;
-    g.stroke();
 
-    // Dark bold Unit
     g.fillStyle = "#2D2D2D";
-    g.font = `900 29px ${HF}`;
+    g.font = `bold 29.5px ${SERIF}`;
     g.fillText(String(r.unit), uX + (uW / 2), cy + 1);
   }
 
-  return c.toDataURL("image/jpeg", 0.98).split(",")[1];
+  // 5b. Last me message box
+  if(hasMsg){
+    const msgY = yCur + 10;
+    drawRoundedRectPath(g, L, msgY, boxW, msgBoxH, 24);
+    g.fillStyle = "#FFF8E1";
+    g.fill();
+    g.strokeStyle = "#D8C4A5";
+    g.lineWidth = 2;
+    g.stroke();
+
+    g.textAlign = "left";
+    g.textBaseline = "middle";
+    g.fillStyle = "#5A3E1E";
+    g.font = `bold 28px ${HF}`;
+    g.fillText("संदेश:", L + 32, msgY + msgPad + msgLabelH / 2);
+
+    g.fillStyle = "#2D2D2D";
+    g.font = `bold 34px ${HF}`;
+    msgLines.forEach((ln, k) => {
+      g.fillText(ln, L + 32, msgY + msgPad + msgLabelH + k * msgLineH + msgLineH / 2);
+    });
+  }
+
+  // 6. Bottom waves
+  drawBottomWaves(g, W, H);
+
+  return c.toDataURL("image/jpeg", quality).split(",")[1];
+}
+
+function getSelectedRows(){
+  return CATALOG
+    .filter(it=>selectedItems[it.id])
+    .map(it=>({
+      name:it.name,
+      unit:it.unit,
+      qty:selectedItems[it.id].qty||"-",
+      note:(selectedItems[it.id].note||"").trim()
+    }));
+}
+
+function getMessage(){
+  const m=$("#msgBox");
+  return m?m.value.trim():"";
+}
+
+async function showPreview(){
+  const rows=getSelectedRows();
+  if(!rows.length){
+    alert("कम से कम एक सामान tick करें");
+    return;
+  }
+
+  const ov=document.createElement("div");
+  ov.className="pv-overlay";
+  ov.innerHTML=`
+    <div class="pv-box">
+      <div class="pv-top">
+        <span>Preview (${rows.length} सामान)</span>
+        <button class="pv-close" id="pvClose">✕ बंद करें</button>
+      </div>
+      <div class="pv-body" id="pvBody"><p class="pv-load">Preview बन रहा है...</p></div>
+    </div>
+  `;
+  document.body.appendChild(ov);
+
+  ov.querySelector("#pvClose").onclick=()=>ov.remove();
+  ov.onclick=e=>{ if(e.target===ov)ov.remove(); };
+
+  try{
+    const b64=await draw4K(rows,getAutoDate(),1080,0.9,getMessage());
+    if(!document.body.contains(ov))return;
+    ov.querySelector("#pvBody").innerHTML=`<img class="pv-img" src="data:image/jpeg;base64,${b64}">`;
+  }catch(e){
+    if(document.body.contains(ov)){
+      ov.querySelector("#pvBody").innerHTML=`<p class="pv-load">Preview नहीं बन पाया: ${safeText(e)}</p>`;
+    }
+  }
 }
 
 async function exportList(){
-  const rows=[];
-  Object.keys(selectedItems).forEach(key=>{
-    const i=Number(key);
-    rows.push({
-      name:ALL_ITEMS[i][0],
-      unit:ALL_ITEMS[i][1],
-      qty:selectedItems[i].qty||"-"
-    });
-  });
+  const rows=getSelectedRows();
 
   if(!rows.length){
     alert("कम से कम एक सामान tick करें");
@@ -1333,7 +3206,7 @@ async function exportList(){
 
   const d=new Date();
   const dateStr=getAutoDate();
-  const b64=await draw4K(rows,dateStr);
+  const b64=await draw4K(rows,dateStr,3840,0.98,getMessage());
   const id=Date.now();
 
   try{
@@ -1361,12 +3234,17 @@ async function exportList(){
     }
 
     const h=hist();
+    const dn=curDraftId?((getDrafts().find(x=>String(x.id)===String(curDraftId))||{}).name||""):"";
     h.unshift({
       id,
+      name:dn,
+      msg:getMessage(),
       date:dateStr+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}),
-      count:rows.length
+      count:rows.length,
+      items:rows.map(r=>({name:r.name,unit:r.unit,qty:r.qty,note:r.note||""}))
     });
     localStorage.setItem("hist",JSON.stringify(h));
+    if(curDraftId){removeDraft(curDraftId);curDraftId=null;}
     home();
   }catch(e){
     if(!/cancel/i.test(String(e&&e.message||e))){
@@ -1378,4 +3256,4 @@ async function exportList(){
 home();
 </script>
 </body>
-  </html>
+</html>

@@ -27,6 +27,7 @@
   --neu-inset:inset 3px 3px 6px rgba(166, 146, 118, 0.34), inset -3px -3px 6px rgba(255, 252, 242, 0.82);
 }
 *{box-sizing:border-box}
+html{background:#F8F4E7}
 body{
   margin:0;
   font-family:"Noto Sans Devanagari","Segoe UI",sans-serif;
@@ -3140,8 +3141,7 @@ async function draw4K(rows, dateStr, targetWidth = 3840, quality = 0.98, message
     });
   }
 
-  // 6. Bottom waves
-  drawBottomWaves(g, W, H);
+  // (niche ki wave ab app_bg.png se aati hai, yahan alag se nahi banate)
 
   return c.toDataURL("image/jpeg", quality).split(",")[1];
 }
